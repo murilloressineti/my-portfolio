@@ -1,11 +1,98 @@
+import {
+  ArrowUpRightIcon,
+  ClockIcon,
+  EnvelopeSimpleIcon,
+  GlobeIcon,
+  LinkedinLogoIcon,
+  WhatsappLogoIcon,
+} from "@phosphor-icons/react";
 import { Container, Section } from "@/components/layout";
+import Portrait from "@/components/sections/Portrait";
+import ResumeLink from "@/components/sections/ResumeLink";
+import { Button, Icon } from "@/components/ui";
+import TextLink from "@/components/ui/TextLink";
+import { contacts } from "@/constants/site";
+
+const channels = [
+  {
+    name: "WhatsApp",
+    icon: WhatsappLogoIcon,
+    description: "Para conversar sobre projetos, serviços e novas oportunidades.",
+    detail: "(11) 92830-3247",
+    href: contacts.whatsapp,
+    label: "Conversar",
+    primary: true,
+  },
+  {
+    name: "E-mail",
+    icon: EnvelopeSimpleIcon,
+    description: "Para propostas, oportunidades profissionais e contatos comerciais.",
+    detail: contacts.email.replace("mailto:", ""),
+    href: contacts.email,
+    label: "Enviar e-mail",
+  },
+  {
+    name: "LinkedIn",
+    icon: LinkedinLogoIcon,
+    description: "Conecte-se comigo e acompanhe minha trajetória profissional.",
+    href: contacts.linkedin,
+    label: "Acessar",
+  },
+];
 
 export default function Contact() {
   return (
-    <Section variant="light">
-      <Container>
-        <h1 className="text-4xl font-bold">Contato</h1>
-      </Container>
-    </Section>
+    <div className="motion-safe:animate-page-in">
+      <Section variant="light">
+        <Container className="grid items-start gap-[34px] editorial-mobile:grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)] editorial-mobile:gap-9 editorial-desktop:gap-[70px]">
+          <div>
+            <h1 className="mb-6 text-[clamp(50px,6.6vw,100px)] leading-[1.08] font-bold tracking-[-0.055em]">
+              Vamos <em className="text-editorial">conversar.</em>
+            </h1>
+            <p className="mb-5 text-lg leading-[1.7] text-muted editorial-mobile:text-xl">
+              Seja para desenvolver um projeto, colaborar em um time ou conversar sobre novas possibilidades, estou aberto a conhecer sua ideia.
+            </p>
+            <p className="mb-5 text-muted">Escolha o canal de contato que for mais conveniente para você.</p>
+            <div className="flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-4 text-xs leading-[1.65] text-muted">
+              <span className="inline-flex items-center gap-1.5"><Icon svg={GlobeIcon} size="sm" color="brand" /> Atendimento online</span>
+              <span className="inline-flex items-center gap-1.5"><Icon svg={ClockIcon} size="sm" color="brand" /> 9h às 18h</span>
+            </div>
+          </div>
+          <ul aria-label="Canais de contato" role="list" className="border-t border-line">
+            {channels.map(({ name, icon, description, detail, href, label, primary }) => (
+              <li key={name} className="grid grid-cols-[36px_minmax(0,1fr)] items-center gap-2.5 border-b border-line py-6 editorial-mobile:grid-cols-[42px_minmax(0,1fr)_auto] editorial-mobile:gap-[18px]">
+                <span className="grid size-9 place-items-center rounded bg-mist text-action editorial-mobile:size-[42px]">
+                  <Icon svg={icon} size="lg" />
+                </span>
+                <div>
+                  <h2 className="mb-1 text-[22px] leading-[1.08] font-bold tracking-[-0.055em] editorial-mobile:text-2xl">{name}</h2>
+                  <p className="text-sm leading-[1.65] text-muted">{description}</p>
+                  {detail && <p className="text-sm leading-[1.65] font-bold wrap-anywhere text-muted">{detail}</p>}
+                </div>
+                <Button as="a" href={href} variant={primary ? "default" : "secondary"}
+                  aria-label={name === "E-mail" ? label : `${label} no ${name}`}
+                  rightIcon={<Icon svg={ArrowUpRightIcon} />}
+                  className="col-start-2 min-h-11 justify-self-start px-3.5 py-2.5 editorial-mobile:col-start-auto editorial-mobile:max-w-[134px] editorial-desktop:max-w-none">
+                  {label}
+                </Button>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </Section>
+      <Section className="border-t border-line">
+        <Container className="grid items-center gap-[34px] editorial-mobile:grid-cols-2 editorial-mobile:gap-[38px] editorial-desktop:gap-[72px]">
+          <div>
+            <h2 className="section-title mb-[18px]">Conheça mais sobre meu trabalho.</h2>
+            <p className="text-muted">Explore meus projetos, códigos-fonte disponíveis e trajetória profissional.</p>
+            <div className="mt-5 flex flex-wrap items-center gap-x-[26px] gap-y-3">
+              <TextLink to={contacts.github}>Acessar GitHub</TextLink>
+              <ResumeLink />
+            </div>
+          </div>
+          <Portrait variant="contact" />
+        </Container>
+      </Section>
+    </div>
   );
 }

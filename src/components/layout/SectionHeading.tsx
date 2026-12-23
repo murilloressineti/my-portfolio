@@ -34,6 +34,11 @@ const sectionHeadingVariants = tv({
         title: "text-2xl md:text-3xl",
         description: "text-base",
       },
+      editorial: {
+        root: "gap-[18px]",
+        title: "section-title text-[clamp(34px,4vw,60px)] leading-[1.08]",
+        description: "text-base leading-[1.65]",
+      },
       lg: {
         root: "gap-4",
         title: "text-3xl md:text-4xl lg:text-5xl",

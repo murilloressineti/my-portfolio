@@ -11,7 +11,7 @@ const buttonVariants = tv({
     "group inline-flex shrink-0 items-center justify-center",
     "gap-3.5 rounded-button cursor-pointer",
     "font-sans font-bold leading-tight",
-    "transition-[background-color,border-color,color,transform] duration-200",
+    "transition-[background-color,border-color,color,translate] duration-200",
     "motion-safe:hover:-translate-y-0.5 motion-reduce:transition-none",
     "focus-visible:outline-3 focus-visible:outline-offset-5",
     "focus-visible:outline-border-focus",

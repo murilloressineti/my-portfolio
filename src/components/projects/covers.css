@@ -1,0 +1,127 @@
+.project-cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: 5px;
+  border: 1px solid color-mix(in srgb, var(--base), black 6%);
+  background: var(--base);
+}
+
+.project-cover[data-project="help-desk"] {
+  --base: #25314b;
+  --line: #a7b6d342;
+  --desktop: 10% auto auto 7%;
+  --desktop-width: 66%;
+  --phone: 28% auto auto 68%;
+  --phone-width: 19%;
+  --screen: 169 / 141;
+}
+
+.project-cover[data-project="refund"] {
+  --base: #deeae5;
+  --line: #648d7935;
+  --desktop: 19% auto auto 8%;
+  --desktop-width: 76%;
+  --phone: 35% auto auto 70%;
+  --phone-width: 20%;
+  --screen: 216 / 102;
+}
+
+.project-cover[data-project="verduras-guimaraes"] {
+  --base: #d5dfca;
+  --line: #4a674d35;
+  --desktop: 13% auto auto 8%;
+  --desktop-width: 66%;
+  --phone: 25% auto auto 68%;
+  --phone-width: 20%;
+  --screen: 168 / 141;
+}
+
+.project-cover[data-project="dsr-grafica"] {
+  --base: #d9edf6;
+  --line: #51859d38;
+  --desktop: 12% auto auto 12%;
+  --desktop-width: 66%;
+  --phone: 37% auto auto 7%;
+  --phone-width: 18%;
+  --screen: 168 / 139;
+}
+
+.project-cover::before, .project-cover::after {
+  content: "";
+  position: absolute;
+  border: 1px solid var(--line);
+  inset: 12px;
+  border-radius: 2px;
+}
+
+.project-cover::after {
+  inset: auto auto 0 0;
+  width: 40%;
+  border-width: 1px 0 0;
+  transform: rotate(-35deg);
+  transform-origin: left bottom;
+}
+
+.cover-desktop, .cover-phone {
+  position: absolute;
+  z-index: 1;
+  background: white;
+  border: 1px solid #ffffff70;
+  padding: 5px;
+  border-radius: 6px;
+  inset: var(--desktop);
+  width: var(--desktop-width);
+  box-shadow: 0 9px 23px #12182525;
+}
+
+.cover-desktop i {
+  background: #8f9aa9bf;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+}
+
+.cover-desktop img {
+  width: 100%;
+  aspect-ratio: var(--screen);
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 2px;
+}
+
+[data-project="help-desk"] .cover-desktop img {
+  object-position: top left;
+}
+
+.cover-phone {
+  inset: var(--phone);
+  width: var(--phone-width);
+  padding: 4px;
+  border-radius: 10px;
+  box-shadow: 0 8px 18px #10192235;
+}
+
+.cover-phone img {
+  width: 100%;
+  border-radius: 2px;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cover-desktop, .cover-phone {
+    transition: transform 280ms cubic-bezier(.22,.68,.35,1);
+  }
+  a:hover .cover-desktop { transform: translate(-2px, -3px); }
+  a:hover .cover-phone { transform: translate(2px, -5px); }
+}
+
+@media (max-width: 760px) {
+  .project-cover::before { inset: 7px; }
+  .cover-desktop, .cover-phone { padding: 3px; }
+  .cover-phone { border-radius: 7px; }
+}
+
+.project-collage .project-cover::before { inset: 5px; }
+.project-collage .cover-desktop, .project-collage .cover-phone { padding: 3px; }
+.project-collage .cover-desktop i { width: 3px; height: 3px; }

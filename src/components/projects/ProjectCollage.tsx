@@ -1,0 +1,22 @@
+import { projects } from "@/constants/projects";
+import ProjectCover from "./ProjectCover";
+
+export default function ProjectCollage() {
+  return (
+    <div
+      aria-hidden="true"
+      className="project-collage relative isolate h-[245px] w-full max-w-[440px] min-[490px]:h-[290px] editorial-mobile:h-[260px] editorial-mobile:max-w-none editorial-desktop:h-[330px]"
+    >
+      {projects
+        .filter((project) => project.category === "sites")
+        .map((project) => (
+          <div
+            key={project.id}
+            className="absolute border border-line first:top-2.5 first:left-0 first:w-4/5 first:shadow-[0_9px_30px_#323b4c14] last:top-[38%] last:right-0 last:w-[76%] last:shadow-[0_14px_40px_#323b4c22]"
+          >
+            <ProjectCover project={project} />
+          </div>
+        ))}
+    </div>
+  );
+}

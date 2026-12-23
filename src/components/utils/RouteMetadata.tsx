@@ -26,6 +26,10 @@ const pages: Record<string, PageMetadata> = {
     description:
       "Explore os projetos de Murillo Ressineti, incluindo aplicações web, projetos Full Stack e soluções desenvolvidas para clientes reais.",
   },
+  "/servicos": {
+    title: "Criação de sites institucionais e landing pages — Murillo Ressineti",
+    description: "Sites personalizados para empresas e profissionais. Conheça os projetos, o processo de desenvolvimento e as opções de contratação.",
+  },
   "/contato": {
     title: "Contato | Murillo Ressineti",
     description:
