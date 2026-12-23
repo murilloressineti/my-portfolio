@@ -1,9 +1,9 @@
 import type { Project } from "@/constants/projects";
 import "./covers.css";
 
-export default function ProjectCover({ project }: { project: Project }) {
+export default function ProjectCover({ project, eager = false }: { project: Project; eager?: boolean }) {
   const { cover, id, imageSrc } = project;
-  if (!cover) return null;
+  const loading = eager ? "eager" : "lazy";
 
   return (
     <div
@@ -23,7 +23,7 @@ export default function ProjectCover({ project }: { project: Project }) {
         </div>
         <img
           src={cover.desktop ?? imageSrc}
-          loading="lazy"
+          loading={loading}
           decoding="async"
           alt=""
         />
@@ -31,7 +31,7 @@ export default function ProjectCover({ project }: { project: Project }) {
       <div className="cover-phone">
         <img
           src={cover.mobile}
-          loading="lazy"
+          loading={loading}
           decoding="async"
           alt=""
           width="275"

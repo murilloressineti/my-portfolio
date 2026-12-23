@@ -125,3 +125,27 @@
 .project-collage .project-cover::before { inset: 5px; }
 .project-collage .cover-desktop, .project-collage .cover-phone { padding: 3px; }
 .project-collage .cover-desktop i { width: 3px; height: 3px; }
+
+.project-cover[data-project="hair-day"] {
+  --base: #e1d3ac;
+  --line: #6b572f35;
+  --desktop: 10% auto auto 8%;
+  --desktop-width: 66%;
+  --phone: 29% auto auto 67%;
+  --phone-width: 19%;
+  --screen: 168 / 141;
+}
+
+[data-project="hair-day"] .cover-desktop img {
+  object-position: left top;
+}
+
+.project-cover[data-project="agenda-petshop"] {
+  --base: #ddd9ec;
+  --line: #59507d38;
+  --desktop: 11% auto auto 9%;
+  --desktop-width: 65%;
+  --phone: 28% auto auto 68%;
+  --phone-width: 20%;
+  --screen: 166 / 144;
+}
