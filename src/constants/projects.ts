@@ -1,5 +1,4 @@
 import * as Images from "../assets/images/projects";
-import type { AvailableTechs } from "../components/ui/Tag";
 
 // Estrutura dos dados de projetos
 export interface ProjectContent {
@@ -12,10 +11,9 @@ export interface Project {
   title: string;
   description: string;
   imageSrc: string;
-  imageDetails: string;
   githubUrl?: string;
   deployUrl?: string;
-  techs: AvailableTechs[];
+  techs: string[];
   sections: ProjectContent[];
 }
 
@@ -27,8 +25,7 @@ export const projects: Project[] = [
     title: "Agenda Petshop",
     description:
       "Aplicação web para agendamento de serviços em petshop, desenvolvida em JavaScript com controle de horários e organização automática dos atendimentos por período do dia.",
-    imageSrc: Images.AgendaPetThumb,
-    imageDetails: Images.AgendaPetDetails,
+    imageSrc: Images.AgendaPet,
     githubUrl:
       "https://github.com/murilloressineti/full-stack-rocketseat/tree/main/javascript/desafios/agendamento-petshop",
     deployUrl: "https://agendapet.netlify.app/",
@@ -66,8 +63,7 @@ export const projects: Project[] = [
     title: "Hair Day",
     description:
       "Aplicação web para gerenciamento de agendamentos, desenvolvida com React e TypeScript para organizar clientes e horários disponíveis ao longo do dia.",
-    imageSrc: Images.HairDayThumb,
-    imageDetails: Images.HairDayDetails,
+    imageSrc: Images.HairDay,
     githubUrl:
       "https://github.com/murilloressineti/react-rocketseat/tree/main/hair-day",
     deployUrl: "https://apphairday.vercel.app/",
@@ -105,8 +101,7 @@ export const projects: Project[] = [
     title: "DSR Gráfica",
     description:
       "Site institucional desenvolvido para uma gráfica com mais de 40 anos de atuação, transformando um briefing e design profissional em uma experiência web responsiva, animada e publicada em domínio próprio.",
-    imageSrc: Images.DSRGraficaThumb,
-    imageDetails: Images.DSRGraficaDetails,
+    imageSrc: Images.DSRGrafica,
     githubUrl: "https://github.com/murilloressineti/dsr-grafica-2.0",
     deployUrl: "https://dsrgrafica.com.br/",
     techs: ["react", "tailwind", "typeScript", "Framer Motion", "figma"],
@@ -143,8 +138,7 @@ export const projects: Project[] = [
     title: "Verduras Guimarães",
     description:
       "Site institucional desenvolvido para uma empresa de produção e comercialização de verduras, com interface responsiva, animações, integração com WhatsApp e publicação em domínio próprio.",
-    imageSrc: Images.VerdurasGuimaraesThumb,
-    imageDetails: Images.VerdurasGuimaraesDetails,
+    imageSrc: Images.VerdurasGuimaraes,
     githubUrl: "https://github.com/murilloressineti/verduras-guimaraes",
     deployUrl: "https://verdurasguimaraes.com.br/",
     techs: ["react", "tailwind", "typeScript", "Framer Motion", "figma"],
@@ -181,8 +175,7 @@ export const projects: Project[] = [
     title: "Help Desk",
     description:
       "Sistema Full Stack de gerenciamento de chamados com autenticação, controle de acesso por perfis e integração entre React, API REST e banco de dados PostgreSQL.",
-    imageSrc: Images.HelpDeskThumb,
-    imageDetails: Images.HelpDeskDetails,
+    imageSrc: Images.HelpDesk,
     githubUrl:
       "https://github.com/murilloressineti/full-stack-rocketseat/tree/main/help-desk",
     deployUrl: "https://webhelpdesk.vercel.app/",
@@ -232,8 +225,7 @@ export const projects: Project[] = [
     title: "Refund",
     description:
       "Aplicação web para solicitação e gerenciamento de reembolsos, desenvolvida em React e TypeScript com autenticação, integração com API, envio de comprovantes, filtros e paginação.",
-    imageSrc: Images.RefundThumb,
-    imageDetails: Images.RefundDetails,
+    imageSrc: Images.Refund,
     githubUrl:
       "https://github.com/murilloressineti/react-rocketseat/tree/main/refund-system-web",
     deployUrl: "https://refundsystemweb.vercel.app/",

@@ -1,102 +1,224 @@
-import React from "react";
+import type { ComponentPropsWithRef, ReactNode } from "react";
 
-import { cva, type VariantProps } from "class-variance-authority";
+import { SpinnerIcon } from "@phosphor-icons/react";
+import { Link, type LinkProps } from "react-router-dom";
+import { tv, type VariantProps } from "tailwind-variants";
 
-import { cn } from "../../lib/utils";
+import Icon from "./Icon";
 
-import Text from "./Text";
-
-// Variantes de aparência
-const buttonVariants = cva(
-  "inline-flex items-center justify-between gap-2 transition-all duration-300 cursor-pointer uppercase group antialiased",
-  {
-    variants: {
-      variant: {
-        primary: "bg-neutral-black text-text-inverted hover:bg-brand-primary",
-
-        secondary:
-          "bg-neutral-white text-text-secondary fill-text-secondary border border-neutral-300 hover:bg-neutral-200 hover:border-neutral-200 hover:text-text-primary hover:fill-text-primary",
-
-        tertiary:
-          "bg-neutral-200 text-text-secondary fill-text-secondary hover:bg-neutral-300 hover:text-text-primary",
-
-        navAction:
-          "bg-neutral-white text-text-secondary border border-neutral-300 group-hover:bg-neutral-200 group-hover:border-neutral-200 transition-all duration-300",
-
-        footerCta:
-          "bg-transparent border border-neutral-200 text-text-inverted hover:bg-neutral-200 hover:text-text-primary",
-
-        projectGithub:
-          "bg-neutral-white text-text-inverted border border-neutral-300 hover:bg-neutral-black hover:fill-neutral-white",
-
-        projectDeploy:
-          "bg-neutral-white text-text-secondary fill-text-secondary border border-neutral-300 hover:bg-neutral-200 hover:border-neutral-200 hover:text-text-primary hover:fill-text-primary",
-
-        contactCard:
-          "bg-bg-surface p-6 h-auto rounded-md border border-border-default hover:bg-neutral-black hover:text-neutral-white hover:fill-neutral-white normal-case transition-all duration-300",
-
-        wrapper: "bg-transparent border-0 p-0 hover:bg-transparent",
-      },
-      shape: {
-        rounded: "rounded-full p-3",
-        rectangular: "rounded-md py-4.5 px-8",
-        square: "rounded-md p-4.5",
-        none: "p-0",
-      },
-      size: {
-        default: "",
-        lg: "p-4.5 text-xs",
-        md: "p-3 text-sm",
-        sm: "p-2 text-base",
-      },
+const buttonVariants = tv({
+  base: [
+    "group inline-flex shrink-0 items-center justify-center",
+    "gap-3.5 rounded-button cursor-pointer",
+    "font-sans font-bold leading-tight",
+    "transition-[background-color,border-color,color,transform] duration-200",
+    "motion-safe:hover:-translate-y-0.5 motion-reduce:transition-none",
+    "focus-visible:outline-3 focus-visible:outline-offset-5",
+    "focus-visible:outline-border-focus",
+    "disabled:cursor-not-allowed disabled:opacity-50",
+  ],
+  variants: {
+    variant: {
+      default: [
+        "border border-action bg-action text-text-inverted",
+        "hover:border-brand-primary-hover hover:bg-brand-primary-hover",
+      ],
+      secondary: [
+        "border border-ink bg-transparent text-ink",
+        "hover:bg-ink hover:text-text-inverted",
+      ],
+      outline: [
+        "border border-line bg-transparent text-ink",
+        "hover:border-ink hover:bg-ink hover:text-text-inverted",
+      ],
+      ghost: ["bg-transparent text-text-brand", "hover:bg-brand-primary/10"],
+      danger: [
+        "bg-feedback-danger text-text-inverted",
+        "hover:bg-feedback-danger/90",
+      ],
+      link: [
+        "bg-transparent text-text-brand",
+        "underline decoration-brand-primary/50 underline-offset-4",
+        "hover:text-text-brand-hover",
+      ],
     },
-    defaultVariants: {
-      variant: "primary",
-      shape: "rectangular",
-      size: "default",
+    size: {
+      xs: "h-8 px-3 text-xs",
+      sm: "h-9 px-4 text-sm",
+      md: "min-h-[50px] px-5 py-3 text-sm",
+      lg: "h-13 px-6 text-base",
+      xl: "h-15 px-8 text-lg",
+    },
+    fullWidth: {
+      true: "w-full",
+    },
+    iconOnly: {
+      true: "p-0",
     },
   },
-);
+  compoundVariants: [
+    {
+      iconOnly: true,
+      size: "xs",
+      class: "size-8",
+    },
+    {
+      iconOnly: true,
+      size: "sm",
+      class: "size-9",
+    },
+    {
+      iconOnly: true,
+      size: "md",
+      class: "size-[50px]",
+    },
+    {
+      iconOnly: true,
+      size: "lg",
+      class: "size-13",
+    },
+    {
+      iconOnly: true,
+      size: "xl",
+      class: "size-15",
+    },
+  ],
+  defaultVariants: {
+    variant: "default",
+    size: "md",
+    fullWidth: false,
+    iconOnly: false,
+  },
+});
 
-type ButtonOwnProps<T extends React.ElementType> = VariantProps<
-  typeof buttonVariants
-> & {
-  as?: T;
-  children?: React.ReactNode;
+type BaseButtonProps = VariantProps<typeof buttonVariants> & {
+  children?: ReactNode;
+  leftIcon?: ReactNode;
+  rightIcon?: ReactNode;
   className?: string;
 };
 
-// `as` escolhe as props nativas; NoInfer impede que um atributo incompatível mude essa escolha.
-type ButtonProps<T extends React.ElementType> = ButtonOwnProps<T> &
-  Omit<React.ComponentPropsWithoutRef<NoInfer<T>>, keyof ButtonOwnProps<T>>;
+type NativeButtonProps = BaseButtonProps &
+  Omit<ComponentPropsWithRef<"button">, keyof BaseButtonProps> & {
+    as?: "button";
+    loading?: boolean;
+  };
 
-export default function Button<T extends React.ElementType = "button">({
-  as,
-  variant,
-  shape,
-  size,
-  className,
-  children,
-  ...props
-}: ButtonProps<T>) {
-  const Component = as || "button";
+type AnchorButtonProps = BaseButtonProps &
+  Omit<ComponentPropsWithRef<"a">, keyof BaseButtonProps> & {
+    as: "a";
+    href: string;
+    loading?: never;
+    disabled?: never;
+  };
+
+type RouterButtonProps = BaseButtonProps &
+  Omit<LinkProps, keyof BaseButtonProps> & {
+    as: typeof Link;
+    loading?: never;
+    disabled?: never;
+  };
+
+type ButtonProps = NativeButtonProps | AnchorButtonProps | RouterButtonProps;
+
+function isRouterButton(props: ButtonProps): props is RouterButtonProps {
+  return props.as === Link;
+}
+
+export default function Button(props: ButtonProps) {
+  if (isRouterButton(props)) {
+    const {
+      as: Component,
+      variant,
+      size,
+      fullWidth,
+      iconOnly,
+      leftIcon,
+      rightIcon,
+      className,
+      children,
+      ...linkProps
+    } = props;
+
+    return (
+      <Component
+        {...linkProps}
+        className={buttonVariants({ variant, size, fullWidth, iconOnly, className })}
+      >
+        {leftIcon}
+        {children}
+        {rightIcon}
+      </Component>
+    );
+  }
+
+  if (props.as === "a") {
+    const {
+      as: Component,
+      variant,
+      size,
+      fullWidth,
+      iconOnly,
+      leftIcon,
+      rightIcon,
+      className,
+      children,
+      ...anchorProps
+    } = props;
+
+    return (
+      <Component
+        {...anchorProps}
+        className={buttonVariants({
+          variant,
+          size,
+          fullWidth,
+          iconOnly,
+          className,
+        })}
+      >
+        {leftIcon}
+        {children}
+        {rightIcon}
+      </Component>
+    );
+  }
+
+  const {
+    as: Component = "button",
+    type = "button",
+    variant,
+    size,
+    fullWidth,
+    iconOnly,
+    loading = false,
+    disabled,
+    leftIcon,
+    rightIcon,
+    className,
+    children,
+    ...buttonProps
+  } = props;
+
   return (
     <Component
-      className={cn(buttonVariants({ variant, shape, size, className }))}
-      {...props}
-    >
-      {/* Texto simples recebe tipografia de ação e uma tag compatível com o conteúdo de botões. */}
-      {React.Children.map(children, (child) => {
-        if (typeof child === "string") {
-          return (
-            <Text variant="ui-action" as="span">
-              {child}
-            </Text>
-          );
-        }
-
-        return child;
+      {...buttonProps}
+      type={type}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
+      className={buttonVariants({
+        variant,
+        size,
+        fullWidth,
+        iconOnly,
+        className,
       })}
+    >
+      {loading ? <Icon svg={SpinnerIcon} animate="spin" /> : leftIcon}
+
+      {!(loading && iconOnly) && children}
+
+      {!loading && rightIcon}
     </Component>
   );
 }

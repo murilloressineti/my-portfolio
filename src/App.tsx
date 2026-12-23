@@ -1,7 +1,7 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Toaster } from "sonner";
 
-import { Footer, Header } from "./components/layout";
+import LoadingScreen from "./components/layout/LoadingScreen";
 import RouteMetadata from "./components/utils/RouteMetadata";
 import ScrollToTop from "./components/utils/ScrollToTop";
 import {
@@ -17,13 +17,13 @@ import {
 export default function App() {
   return (
     <BrowserRouter>
+      <LoadingScreen />
       {/* Efeitos de navegação */}
       <ScrollToTop />
       <RouteMetadata />
       {/* Notificações */}
       <Toaster position="bottom-center" richColors />
       {/* Layout e rotas */}
-      <Header />
       <main className="min-h-screen">
         <Routes>
           <Route path="/" element={<Home />} />
@@ -34,7 +34,6 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
-      <Footer />
     </BrowserRouter>
   );
 }

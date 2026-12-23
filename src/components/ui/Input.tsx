@@ -1,94 +1,82 @@
-import type React from "react";
-import { useId } from "react";
+import type { ComponentPropsWithRef, ReactNode } from "react";
 
-import { cva, type VariantProps } from "class-variance-authority";
+import FormField, { type FormFieldProps } from "./FormField";
+import { fieldVariants, type FieldVariantProps } from "./fieldVariants";
 
-import { cn } from "../../lib/utils";
-
-import Text from "./Text";
-
-// Estilos e estados do campo
-const inputVariants = cva(
-  "w-full bg-bg-default border border-border-default rounded-lg p-4 text-base text-text-primary placeholder:text-neutral-400 hover:border-neutral-400 focus:outline-none focus:ring-2 focus:ring-brand-primary/10 focus:border-border-focus resize-none transition-all disabled:opacity-50 disabled:cursor-not-allowed",
-  {
-    variants: {
-      variant: {
-        default: "",
-        error:
-          "border-feedback-error focus:border-feedback-error focus:ring-feedback-error/10",
-      },
-    },
-    defaultVariants: {
-      variant: "default",
-    },
-  },
-);
-
-interface InputSharedProps extends VariantProps<typeof inputVariants> {
-  label?: string;
-  error?: string;
+interface InputProps
+  extends
+    Omit<ComponentPropsWithRef<"input">, "size">,
+    FieldVariantProps,
+    FormFieldProps {
+  leftIcon?: ReactNode;
+  rightIcon?: ReactNode;
 }
-
-// A união discrimina eventos e atributos próprios de input e textarea a partir de `as`.
-type InputProps = InputSharedProps & (
-  | ({ as?: "input"; } & React.ComponentPropsWithoutRef<"input">)
-  | ({ as: "textarea"; } & React.ComponentPropsWithoutRef<"textarea">)
-);
 
 export default function Input({
   variant,
-  className,
+  size,
   label,
   error,
+  helperText,
+  leftIcon,
+  rightIcon,
+  containerClassName,
   id,
-  "aria-describedby": describedBy,
-  "aria-invalid": invalid,
+  className,
+  required,
+  disabled,
+  "aria-describedby": ariaDescribedBy,
+  "aria-invalid": ariaInvalid,
   ...props
 }: InputProps) {
-  // Identificação e acessibilidade
-  const generatedId = useId();
-  const inputId = id || generatedId;
-  const errorId = `${inputId}-error`;
-  // Mantém as descrições do consumidor e acrescenta o erro apenas enquanto ele existir.
-  const descriptionIds = [describedBy, error ? errorId : undefined]
-    .filter(Boolean)
-    .join(" ") || undefined;
-  const controlProps = {
-    id: inputId,
-    "aria-invalid": error ? true : invalid,
-    "aria-describedby": descriptionIds,
-    className: cn(inputVariants({ variant: error ? "error" : variant, className })),
-  };
-  // Seleção do controle nativo
-  let control: React.ReactNode;
-  if (props.as === "textarea") {
-    const { as: Component, ...nativeProps } = props;
-    control = <Component {...nativeProps} {...controlProps} />;
-  } else {
-    const { as: Component = "input", ...nativeProps } = props;
-    control = <Component {...nativeProps} {...controlProps} />;
-  }
   return (
-    <div className="w-full flex flex-col gap-2.5">
-      {label && (
-        <label htmlFor={inputId}>
-          <Text
-            variant="body-base"
-            className="text-text-primary font-semibold uppercase"
-          >
-            {label}
-          </Text>
-        </label>
-      )}
+    <FormField
+      id={id}
+      label={label}
+      error={error}
+      helperText={helperText}
+      required={required}
+      containerClassName={containerClassName}
+      aria-describedby={ariaDescribedBy}
+      aria-invalid={ariaInvalid}
+    >
+      {({ invalid, ...fieldProps }) => (
+        <div className="relative">
+          {leftIcon && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-text-muted"
+            >
+              {leftIcon}
+            </div>
+          )}
 
-      {control}
+          <input
+            {...props}
+            {...fieldProps}
+            disabled={disabled}
+            className={fieldVariants({
+              variant,
+              size,
+              invalid,
+              hasLeftIcon: Boolean(leftIcon),
+              hasRightIcon: Boolean(rightIcon),
+              className: ["read-only:cursor-default", className]
+                .filter(Boolean)
+                .join(" "),
+            })}
+          />
 
-      {/* Mensagem de validação */}
-      {error && (
-        <Text id={errorId} variant="body-sm" className="text-feedback-error">
-          {error}
-        </Text>
+          {rightIcon && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-text-muted"
+            >
+              {rightIcon}
+            </div>
+          )}
+        </div>
       )}
-    </div>
+    </FormField>
   );
 }

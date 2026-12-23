@@ -1,33 +1,60 @@
-import { type ReactNode } from "react";
 
-import { cn } from "../../lib/utils";
+import type { ComponentPropsWithRef, ElementType } from "react";
 
-interface SectionProps {
-  id?: string;
-  children: ReactNode;
-  className?: string;
-  isFullWidth?: boolean;
+import { tv, type VariantProps } from "tailwind-variants";
+
+const sectionVariants = tv({
+  base: "relative w-full",
+  variants: {
+    variant: {
+      default: "bg-bg-default text-text-primary",
+      light: "bg-bg-light text-text-primary",
+      mist: "bg-mist text-text-primary",
+      dark: "bg-bg-dark text-text-inverted",
+      brand: "bg-bg-brand text-text-inverted",
+      transparent: "bg-transparent",
+    },
+    spacing: {
+      none: "py-0",
+      xs: "py-6 md:py-8",
+      sm: "py-8 md:py-12",
+      md: "py-12 md:py-16 lg:py-20",
+      lg: "py-16 md:py-20 lg:py-24",
+      xl: "py-20 md:py-28 lg:py-32",
+      editorial: "py-14 editorial-mobile:py-section",
+    },
+  },
+  defaultVariants: {
+    variant: "default",
+    spacing: "editorial",
+  },
+});
+
+interface SectionProps
+  extends
+    ComponentPropsWithRef<"section">,
+    VariantProps<typeof sectionVariants> {
+  as?: ElementType;
 }
 
-// A largura total retira apenas o limite e os recuos do conteúdo; a seção continua disponível para fundos.
 export default function Section({
-  id,
-  children,
+  as: Component = "section",
+  variant,
+  spacing,
   className,
-  isFullWidth = false,
+  children,
+  ...props
 }: SectionProps) {
   return (
-    <section
-      id={id}
-      className={cn(
-        "py-20 md:py-30",
-        !isFullWidth && "px-6 md:px-12 lg:px-30",
+    <Component
+      {...props}
+      className={sectionVariants({
+        variant,
+        spacing,
         className,
-      )}
+      })}
     >
-      <div className={cn("w-full mx-auto ", !isFullWidth && "max-w-420")}>
-        {children}
-      </div>
-    </section>
+      {children}
+    </Component>
   );
 }

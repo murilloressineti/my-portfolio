@@ -1,13 +1,13 @@
-import { useState } from "react";
+import { useState, type ComponentProps } from "react";
 
-import { motion, type HTMLMotionProps } from "framer-motion";
+import { Reveal } from "@/components/animations";
 
 import { imageMetadata } from "@/constants/image-metadata";
-import { cn, fadeRight, fadeUp } from "@/lib";
+import { cn } from "@/lib";
 
 import Text from "../ui/Text";
 
-interface BentoItemProps extends HTMLMotionProps<"div"> {
+interface BentoItemProps extends ComponentProps<typeof Reveal> {
   image: string;
   title: string;
   textPosition?: "top" | "bottom";
@@ -25,13 +25,15 @@ export default function BentoItem({
   ...props
 }: BentoItemProps) {
   // A escolha é capturada na montagem, como no comportamento existente; não acompanha resize.
-  const [animation] = useState(() =>
-    typeof window !== "undefined" && window.innerWidth < 768 ? fadeRight : fadeUp,
+  const [animation] = useState<"fade-right" | "fade-up">(() =>
+    typeof window !== "undefined" && window.innerWidth < 768 ? "fade-right" : "fade-up",
   );
 
   return (
-    <motion.div
-      {...animation}
+    <Reveal
+      animation={animation}
+      distance={animation === "fade-right" ? 20 : 16}
+      duration={0.6}
       {...props}
       className={cn(
         "flex flex-col gap-6 w-full h-full md:max-h-126 group",
@@ -43,7 +45,7 @@ export default function BentoItem({
       {/* Legenda superior */}
       {textPosition === "top" && (
         <div className="flex items-start md:items-center w-full h-1/4 p-6 rounded-lg bg-neutral-100">
-          <Text variant="body-base" className="text-text-secondary">
+          <Text className="text-text-secondary">
             {title}
           </Text>
         </div>
@@ -65,11 +67,11 @@ export default function BentoItem({
       {/* Legenda inferior */}
       {textPosition === "bottom" && (
         <div className="flex items-start md:items-center w-full h-1/4 p-6 rounded-lg bg-neutral-100">
-          <Text variant="body-base" className="text-text-secondary">
+          <Text className="text-text-secondary">
             {title}
           </Text>
         </div>
       )}
-    </motion.div>
+    </Reveal>
   );
 }

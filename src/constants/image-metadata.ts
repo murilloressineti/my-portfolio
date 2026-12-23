@@ -1,6 +1,6 @@
-import { Profile } from "@/assets/images/background";
-import * as Gallery from "@/assets/images/gallery";
-import * as Projects from "@/assets/images/projects";
+import { Profile } from "../assets/images/background";
+import * as Gallery from "../assets/images/gallery";
+import * as Projects from "../assets/images/projects";
 import Profile1600 from "@/assets/images/responsive/background/profile-1600.webp";
 import Profile960 from "@/assets/images/responsive/background/profile-960.webp";
 import Family1280 from "@/assets/images/responsive/gallery/image-family-1280.webp";
@@ -61,17 +61,11 @@ export const imageMetadata: Record<string, ImageMetadata> = {
     height: 4032,
     srcSet: `${Reading640} 640w, ${Reading1280} 1280w, ${Gallery.Reading} 3024w`,
   },
-  // Imagens dos projetos
-  [Projects.AgendaPetThumb]: { width: 952, height: 624 },
-  [Projects.AgendaPetDetails]: { width: 1537, height: 961 },
-  [Projects.DSRGraficaThumb]: { width: 952, height: 624 },
-  [Projects.DSRGraficaDetails]: { width: 1537, height: 961 },
-  [Projects.HairDayThumb]: { width: 952, height: 622 },
-  [Projects.HairDayDetails]: { width: 1537, height: 961 },
-  [Projects.HelpDeskThumb]: { width: 952, height: 624 },
-  [Projects.HelpDeskDetails]: { width: 1537, height: 961 },
-  [Projects.RefundThumb]: { width: 952, height: 622 },
-  [Projects.RefundDetails]: { width: 1537, height: 961 },
-  [Projects.VerdurasGuimaraesThumb]: {width: 952, height: 624,},
-  [Projects.VerdurasGuimaraesDetails]: {width: 1537,height: 961,},
+  // Capturas disponíveis, com as dimensões intrínsecas de cada arquivo.
+  [Projects.AgendaPet]: { width: 3074, height: 1921 },
+  [Projects.DSRGrafica]: { width: 1537, height: 961 },
+  [Projects.HairDay]: { width: 1537, height: 961 },
+  [Projects.HelpDesk]: { width: 1537, height: 866 },
+  [Projects.Refund]: { width: 1537, height: 961 },
+  [Projects.VerdurasGuimaraes]: { width: 2880, height: 9612 },
 };

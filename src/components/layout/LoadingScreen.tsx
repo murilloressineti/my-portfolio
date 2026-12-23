@@ -1,11 +1,16 @@
+import { useEffect, useState } from "react";
+
 import {
+  AnimatePresence,
   cubicBezier,
   motion,
+  useReducedMotion,
   type TargetAndTransition,
   type Variants,
-} from "framer-motion";
+} from "motion/react";
 
-import { LogoMr, LogoText } from "@/assets/logo";
+import logoMark from "@/assets/logo/logo-mr-white.svg";
+import logoText from "@/assets/logo/logo-text.svg";
 
 type MaskVariant = TargetAndTransition & { WebkitMaskImage: string };
 
@@ -39,26 +44,16 @@ const maskVariants = {
   },
 } satisfies Record<"initial" | "exit", MaskVariant>;
 
-// Entrada da marca
-const containerVariants: Variants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.6,
-    },
-  },
-};
+const sessionKey = "portfolioLoaded";
+const brandEase = [0.19, 1, 0.22, 1] as const;
 
-const itemVariants: Variants = {
+const brandVariants: Variants = {
   hidden: { opacity: 0, x: 100 },
-  visible: {
+  visible: (delay: number) => ({
     opacity: 1,
     x: 0,
-    transition: {
-      duration: 0.8,
-      ease: [0.19, 1, 0.22, 1] as const,
-    },
-  },
+    transition: { delay, duration: 0.8, ease: brandEase },
+  }),
   exit: {
     opacity: 0,
     filter: "blur(10px)",
@@ -66,32 +61,68 @@ const itemVariants: Variants = {
   },
 };
 
-export default function LoadingScreen() {
-  return (
-    <motion.div
-      className="fixed inset-0 z-100 flex items-center justify-center bg-neutral-black overflow-hidden"
-      variants={maskVariants}
-      initial="initial"
-      exit="exit"
-      style={{
-        maskRepeat: "no-repeat",
-        WebkitMaskRepeat: "no-repeat",
-      }}
-    >
-      <motion.div
-        className="flex items-center gap-4 md:gap-5"
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-      >
-        <motion.div variants={itemVariants} className="shrink-0">
-          <LogoMr className="h-8 md:h-11 w-auto" />
-        </motion.div>
+function hasSeenIntro() {
+  try {
+    return sessionStorage.getItem(sessionKey) === "true";
+  } catch {
+    return false;
+  }
+}
 
-        <motion.div variants={itemVariants}>
-          <LogoText className="h-4 md:h-6 w-auto" />
+export default function LoadingScreen() {
+  const reduceMotion = useReducedMotion();
+  const [finished, setFinished] = useState(hasSeenIntro);
+  const showIntro = reduceMotion === false && !finished;
+
+  useEffect(() => {
+    if (!showIntro) return;
+
+    const timer = window.setTimeout(() => {
+      setFinished(true);
+      try {
+        sessionStorage.setItem(sessionKey, "true");
+      } catch {
+        // A abertura ainda termina quando o navegador bloqueia o armazenamento.
+      }
+    }, 2500);
+
+    return () => window.clearTimeout(timer);
+  }, [showIntro]);
+
+  return (
+    <AnimatePresence>
+      {showIntro && (
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-100 flex items-center justify-center overflow-hidden bg-gray-900 [body:has(:focus-visible)_&]:hidden"
+          variants={maskVariants}
+          initial="initial"
+          exit={reduceMotion ? { opacity: 0, transition: { duration: 0 } } : "exit"}
+          style={{ maskRepeat: "no-repeat", WebkitMaskRepeat: "no-repeat" }}
+        >
+          <div className="flex items-center gap-4 md:gap-5">
+            <motion.div
+              variants={brandVariants}
+              initial="hidden"
+              animate="visible"
+              exit="exit"
+              custom={0}
+              className="shrink-0"
+            >
+              <img src={logoMark} alt="" width={78} height={87} className="h-8 w-auto md:h-11" />
+            </motion.div>
+            <motion.div
+              variants={brandVariants}
+              initial="hidden"
+              animate="visible"
+              exit="exit"
+              custom={0.6}
+            >
+              <img src={logoText} alt="" width={515} height={31} className="h-4 w-auto md:h-6" />
+            </motion.div>
+          </div>
         </motion.div>
-      </motion.div>
-    </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
