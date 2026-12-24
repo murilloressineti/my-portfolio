@@ -37,7 +37,7 @@ export default function Portrait({ variant = "home" }: PortraitProps) {
       {variant !== "contact" && (
         <figcaption className="mt-3 flex justify-between gap-2.5 text-xs leading-copy text-muted">
           <span>Murillo Ressineti</span>
-          <span>Guarulhos, SP</span>
+          <span>Desenvolvedor de software</span>
         </figcaption>
       )}
     </figure>

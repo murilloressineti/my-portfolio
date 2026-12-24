@@ -41,7 +41,7 @@ export const projects: Project[] = [
     title: "Help Desk",
     description:
       "Sistema de gerenciamento de chamados, com diferentes perfis de usuários e regras de atendimento.",
-    kind: "Projeto de formação · Full Stack",
+    kind: "Sistema Full-stack",
     category: "aplicacoes",
     imageSrc: Images.HelpDesk,
     cover: {
@@ -73,7 +73,7 @@ export const projects: Project[] = [
     title: "Refund",
     description:
       "Aplicação web para gerenciamento de solicitações de reembolso, integrada a uma API.",
-    kind: "Projeto de formação · Front-end",
+    kind: "Aplicação Front-end",
     category: "aplicacoes",
     imageSrc: Images.Refund,
     cover: {
@@ -104,7 +104,7 @@ export const projects: Project[] = [
     title: "Verduras Guimarães",
     description:
       "Site institucional desenvolvido para apresentar a empresa e sua atuação no setor de hortifrúti.",
-    kind: "Projeto real · Site institucional",
+    kind: "Site institucional",
     category: "sites",
     imageSrc: Images.VerdurasGuimaraes,
     cover: {
@@ -132,7 +132,7 @@ export const projects: Project[] = [
     title: "D.S.R. Gráfica",
     description:
       "Site profissional para apresentação de soluções e serviços gráficos.",
-    kind: "Projeto real · Site institucional",
+    kind: "Site institucional",
     category: "sites",
     imageSrc: Images.DSRGrafica,
     cover: {
@@ -159,7 +159,7 @@ export const projects: Project[] = [
     title: "Hair Day",
     description:
       "Aplicação web para organização de agendamentos de serviços.",
-    kind: "Projeto de formação",
+    kind: "Aplicação Front-end",
     category: "aplicacoes",
     imageSrc: Images.HairDay,
     cover: {
@@ -189,7 +189,7 @@ export const projects: Project[] = [
     title: "Agenda Petshop",
     description:
       "Aplicação para gerenciamento de agendamentos de serviços para pets.",
-    kind: "Projeto de formação",
+    kind: "Aplicação Front-end",
     category: "aplicacoes",
     imageSrc: Images.AgendaPet,
     cover: {

@@ -31,7 +31,7 @@ export default function Footer() {
       <Container>
         <div className="mb-9.5 grid grid-cols-2 gap-6 text-sm leading-copy editorial-mobile:grid-cols-[1.3fr_.8fr_.8fr] editorial-mobile:gap-12">
           <div className="max-editorial-mobile:col-span-full">
-            <Brand inverted />
+            <Brand variant="white" />
             <p className="mt-3.5 text-footer-description">
               Desenvolvedor de software.
               <br />
@@ -49,19 +49,23 @@ export default function Footer() {
           <div className="flex flex-col gap-2.5">
             <strong className="mb-0.5">Conecte-se</strong>
             {channels.map(({ label, href, icon }) => (
-              <a key={href} href={href} {...externalLinkProps(href)} className={linkStyle}>
+              <a
+                key={href}
+                href={href}
+                {...externalLinkProps(href)}
+                className={linkStyle}
+              >
                 <Icon svg={icon} size="sm" />
                 {label}
               </a>
             ))}
           </div>
         </div>
-        <div className="flex flex-wrap justify-between gap-3 border-t border-footer-line pt-4.75 text-xs leading-copy text-footer-bottom">
+        <div className="flex flex-wrap justify-center gap-3 border-t border-footer-line pt-4.75 text-xs leading-copy text-footer-bottom">
           <span>
             © {new Date().getFullYear()} Murillo Ressineti. Todos os direitos
             reservados.
           </span>
-          <span>Guarulhos, SP · Atendimento online</span>
         </div>
       </Container>
     </footer>

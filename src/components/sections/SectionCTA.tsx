@@ -28,7 +28,7 @@ export default function SectionCTA({
     >
       <Container {...revealOnScroll("cta")} className="flex flex-col items-start gap-4.25 editorial-mobile:flex-row editorial-mobile:items-center editorial-mobile:justify-between editorial-mobile:gap-11">
         <div>
-          <h2 className="mb-3 text-[clamp(36px,5vw,66px)] leading-heading font-bold tracking-editorial">
+          <h2 className="mb-4 text-[clamp(36px,5vw,66px)] leading-heading font-bold tracking-editorial">
             {title}
           </h2>
           <p className="max-w-165 text-muted">{description}</p>

@@ -1,29 +1,31 @@
 import { Link } from "react-router-dom";
 
-import logoUrl from "@/assets/logo/logo-full.svg";
-import Logo from "@/assets/logo/logo-full.svg?react";
+import originalLogo from "@/assets/logo/logo-full.svg";
+import whiteLogo from "@/assets/logo/logo-full-white.svg";
 
-export default function Brand({ inverted = false }: { inverted?: boolean }) {
+const logos = {
+  original: originalLogo,
+  white: whiteLogo,
+};
+
+interface BrandProps {
+  variant?: keyof typeof logos;
+}
+
+export default function Brand({ variant = "original" }: BrandProps) {
   return (
     <Link
       to="/"
       aria-label="Murillo Ressineti — Início"
       className="flex min-h-11 w-46 max-w-full items-center editorial-mobile:w-46.25 editorial-desktop:w-54.5"
     >
-      {inverted ? (
-        <Logo
-          aria-hidden="true"
-          className="h-auto w-full [&_[fill='#1F1F1D']]:fill-paper"
-        />
-      ) : (
-        <img
-          src={logoUrl}
-          width={265}
-          height={40}
-          alt=""
-          className="h-auto w-full"
-        />
-      )}
+      <img
+        src={logos[variant]}
+        width={265}
+        height={40}
+        alt=""
+        className="h-auto w-full"
+      />
     </Link>
   );
 }

@@ -81,9 +81,9 @@ export default function Home() {
           </div>
           <div>
             <h2 {...revealOnScroll("heading")} className="section-title mb-4.5">
-              Muito além
+              Por trás do
               <br />
-              do <em className="text-editorial">código.</em>
+              <em className="text-editorial">código.</em>
             </h2>
             <p className="mb-5 text-muted">
               Minha jornada na tecnologia começou em 2022, quando encontrei no
