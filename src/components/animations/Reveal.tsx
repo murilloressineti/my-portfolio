@@ -9,7 +9,7 @@ import {
   animationDefaults,
   createAnimationVariants,
   type AnimationType,
-} from "../../config/animations";
+} from "@/config/animations";
 
 interface RevealProps extends Omit<
   HTMLMotionProps<"div">,

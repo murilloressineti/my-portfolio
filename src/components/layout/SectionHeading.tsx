@@ -2,7 +2,8 @@ import type { ComponentPropsWithRef, ReactNode } from "react";
 
 import { tv, type VariantProps } from "tailwind-variants";
 
-import { Badge, Text } from "../ui";
+import { revealOnScroll } from "@/components/animations/revealOnScroll";
+import { Badge, Text } from "@/components/ui";
 
 const sectionHeadingVariants = tv({
   slots: {
@@ -35,9 +36,9 @@ const sectionHeadingVariants = tv({
         description: "text-base",
       },
       editorial: {
-        root: "gap-[18px]",
-        title: "section-title text-[clamp(34px,4vw,60px)] leading-[1.08]",
-        description: "text-base leading-[1.65]",
+        root: "gap-4.5",
+        title: "section-title text-[clamp(34px,4vw,60px)] leading-heading",
+        description: "text-base leading-copy",
       },
       lg: {
         root: "gap-4",
@@ -142,7 +143,11 @@ export default function SectionHeading({
   });
 
   const content = (
-    <div {...(action ? {} : props)} className={styles.root({ className: action ? undefined : className })}>
+    <div
+      {...revealOnScroll("heading")}
+      {...(action ? {} : props)}
+      className={styles.root({ className: action ? undefined : className })}
+    >
       {subtitle &&
         (subtitleVariant === "badge" ? (
           <Badge
@@ -202,7 +207,12 @@ export default function SectionHeading({
   return (
     <div
       {...props}
-      className={["flex flex-col items-start gap-7 editorial-mobile:flex-row editorial-mobile:items-end editorial-mobile:justify-between editorial-mobile:gap-12", className].filter(Boolean).join(" ")}
+      className={[
+        "flex flex-col items-start gap-7 editorial-mobile:flex-row editorial-mobile:items-end editorial-mobile:justify-between editorial-mobile:gap-12",
+        className,
+      ]
+        .filter(Boolean)
+        .join(" ")}
     >
       {content}
       <div className="shrink-0">{action}</div>

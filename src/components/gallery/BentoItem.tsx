@@ -1,11 +1,10 @@
 import { useState, type ComponentProps } from "react";
 
-import { Reveal } from "@/components/animations";
-
 import { imageMetadata } from "@/constants/image-metadata";
 import { cn } from "@/lib";
 
-import Text from "../ui/Text";
+import { Reveal } from "@/components/animations";
+import Text from "@/components/ui/Text";
 
 interface BentoItemProps extends ComponentProps<typeof Reveal> {
   image: string;

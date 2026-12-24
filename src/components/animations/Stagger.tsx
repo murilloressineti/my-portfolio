@@ -6,7 +6,7 @@ import {
   type Variants,
 } from "motion/react";
 
-import { animationDefaults } from "../../config/animations";
+import { animationDefaults } from "@/config/animations";
 
 interface StaggerProps extends Omit<
   HTMLMotionProps<"div">,

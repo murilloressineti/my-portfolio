@@ -108,12 +108,43 @@
   border-radius: 2px;
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
   .cover-desktop, .cover-phone {
-    transition: transform 280ms cubic-bezier(.22,.68,.35,1);
+    transition: translate 380ms var(--ease-editorial), rotate 380ms var(--ease-editorial);
   }
-  a:hover .cover-desktop { transform: translate(-2px, -3px); }
-  a:hover .cover-phone { transform: translate(2px, -5px); }
+
+  .project-card a:focus-visible .cover-desktop { translate: -1% -1.5%; }
+  .project-card a:focus-visible .cover-phone { translate: 2% -4%; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .project-card a:hover .cover-desktop { translate: -1% -1.5%; rotate: -0.45deg; }
+    .project-card a:hover .cover-phone { translate: 2% -4%; rotate: 1deg; }
+  }
+
+  @media (min-width: 761px) {
+    .project-card:nth-child(even),
+    .grid > :nth-child(even) > .project-card { --cover-delay: var(--beat); }
+  }
+
+  .project-cover {
+    --start: calc(var(--opening-delay, 0ms) + var(--cover-delay, 0ms));
+  }
+
+  [data-entered].project-cover .cover-desktop {
+    animation: desktop-settle var(--reveal-time) var(--ease-editorial) var(--start) backwards;
+  }
+
+  [data-entered].project-cover .cover-phone {
+    animation: phone-settle var(--reveal-time) var(--ease-editorial) calc(var(--start) + 110ms) backwards;
+  }
+}
+
+@keyframes desktop-settle {
+  from { opacity: 0; transform: translateY(9%) scale(.96); }
+}
+
+@keyframes phone-settle {
+  from { opacity: 0; transform: translateY(21%) rotate(2deg); }
 }
 
 @media (max-width: 760px) {

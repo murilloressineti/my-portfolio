@@ -1,12 +1,11 @@
-import VerdurasCover from "@/assets/images/projects/covers/VerdurasGuimaraes.jpg";
-import DSRGraficaMobile from "@/assets/images/projects/covers/DSRGraficaMobile.png";
-import VerdurasGuimaraesMobile from "@/assets/images/projects/covers/VerdurasGuimaraesMobile.png";
-import RefundMobile from "@/assets/images/projects/covers/RefundMobile.png";
-import HelpDeskMobile from "@/assets/images/projects/covers/HelpDeskMobile.png";
-import * as Images from "../assets/images/projects";
-
-import HairDayMobile from "@/assets/images/projects/covers/HairDayMobile.png";
+import * as Images from "@/assets/images/projects";
 import AgendaPetMobile from "@/assets/images/projects/covers/AgendaPetMobile.png";
+import DSRGraficaMobile from "@/assets/images/projects/covers/DSRGraficaMobile.png";
+import HairDayMobile from "@/assets/images/projects/covers/HairDayMobile.png";
+import HelpDeskMobile from "@/assets/images/projects/covers/HelpDeskMobile.png";
+import RefundMobile from "@/assets/images/projects/covers/RefundMobile.png";
+import VerdurasCover from "@/assets/images/projects/covers/VerdurasGuimaraes.jpg";
+import VerdurasGuimaraesMobile from "@/assets/images/projects/covers/VerdurasGuimaraesMobile.png";
 
 export type Technology =
   | "React" | "TypeScript" | "Node.js" | "PostgreSQL" | "Tailwind CSS"

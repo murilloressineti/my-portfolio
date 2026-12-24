@@ -7,7 +7,7 @@ import Icon from "./Icon";
 
 const accordionVariants = tv({
   slots: {
-    root: "group min-w-0",
+    root: "faq-item group min-w-0",
     trigger: [
       "flex w-full cursor-pointer list-none items-center",
       "justify-between gap-4 text-left",

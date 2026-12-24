@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from "react";
 
 import useEmblaCarousel from "embla-carousel-react";
 
-import { cn } from "../../lib/utils";
+import { cn } from "@/lib";
 
 interface BentoCarouselProps {
   children: React.ReactNode;

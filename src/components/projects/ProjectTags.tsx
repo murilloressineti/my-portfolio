@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+
 import type { Technology } from "@/constants/projects";
 
 const colors: Record<Technology, string> = {
@@ -15,10 +16,10 @@ const colors: Record<Technology, string> = {
 
 export default function ProjectTags({ techs }: { techs: Technology[] }) {
   return (
-    <ul className="mt-3.5 flex flex-wrap gap-[7px]">
+    <ul className="mt-3.5 flex flex-wrap gap-1.75">
       {techs.map((tech) => (
         <li key={tech} style={{ "--tech": colors[tech] } as CSSProperties}
-          className="cursor-default rounded border border-line px-2.5 py-[5px] text-xs leading-[1.65] text-muted transition-colors duration-180 hover:border-(--tech) hover:bg-[color-mix(in_srgb,var(--tech)_13%,white)] hover:text-ink motion-reduce:transition-none">
+          className="cursor-default rounded border border-line px-2.5 py-1.25 text-xs leading-copy text-muted transition-colors duration-180 hover:border-(--tech) hover:bg-[color-mix(in_srgb,var(--tech)_13%,white)] hover:text-ink motion-reduce:transition-none">
           {tech}
         </li>
       ))}

@@ -1,6 +1,6 @@
-import { Profile } from "../assets/images/background";
-import * as Gallery from "../assets/images/gallery";
-import * as Projects from "../assets/images/projects";
+import { Profile } from "@/assets/images/background";
+import * as Gallery from "@/assets/images/gallery";
+import * as Projects from "@/assets/images/projects";
 import Profile1600 from "@/assets/images/responsive/background/profile-1600.webp";
 import Profile960 from "@/assets/images/responsive/background/profile-960.webp";
 import Family1280 from "@/assets/images/responsive/gallery/image-family-1280.webp";

@@ -1,11 +1,14 @@
 import { projects } from "@/constants/projects";
+
+import { revealOnScroll } from "@/components/animations/revealOnScroll";
 import ProjectCover from "./ProjectCover";
 
 export default function ProjectCollage() {
   return (
     <div
+      {...revealOnScroll("collage")}
       aria-hidden="true"
-      className="project-collage relative isolate h-[245px] w-full max-w-[440px] min-[490px]:h-[290px] editorial-mobile:h-[260px] editorial-mobile:max-w-none editorial-desktop:h-[330px]"
+      className="project-collage relative isolate h-61.25 w-full max-w-110 min-[490px]:h-72.5 editorial-mobile:h-65 editorial-mobile:max-w-none editorial-desktop:h-82.5"
     >
       {projects
         .filter((project) => project.category === "sites")

@@ -1,0 +1,292 @@
+/* As posições finais vêm do layout. Os recortes só existem durante a entrada. */
+.headline-line { display: block; }
+
+@keyframes page-arrive {
+  from { opacity: .66; }
+}
+
+@keyframes headline {
+  from { clip-path: inset(0 -12% 100%); transform: translateY(.52em); }
+  to { clip-path: inset(-18% -12% -24%); }
+}
+
+@keyframes lift {
+  from { opacity: 0; transform: translateY(var(--travel)); }
+}
+
+@keyframes unfold {
+  from { opacity: .2; clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes picture {
+  from { clip-path: inset(0 0 100%); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes settle {
+  from { transform: scale(1.075); }
+}
+
+@keyframes marker {
+  from { opacity: 0; transform: scale(.15); }
+  65% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes year {
+  from { opacity: 0; transform: translateX(.65em); }
+}
+
+@keyframes card-arrive {
+  from { opacity: 0; transform: perspective(900px) rotateX(5deg) translateY(var(--travel)); }
+}
+
+@keyframes foreground {
+  from { opacity: 0; transform: translateY(12%) rotate(2deg); }
+}
+
+@keyframes numeral {
+  from { opacity: 0; transform: scale(.9); rotate: -3deg; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --travel: 20px;
+    --reveal-time: 720ms;
+    --beat: 85ms;
+    --quick: 220ms var(--ease-editorial);
+    --entrance: var(--reveal-time) var(--ease-editorial) backwards;
+  }
+
+  @media (max-width: 760px) {
+    :root {
+      --travel: 12px;
+      --reveal-time: 560ms;
+      --beat: 60ms;
+    }
+  }
+
+  /* A primeira linha acompanha a expansão da máscara após o início da saída. */
+  body:not(:has(:focus-visible)) #opening:not(:empty) ~ main:not(:focus-within) {
+    --opening-delay: 2730ms;
+  }
+
+  .page-entry { animation: page-arrive 260ms ease-out; }
+  .intro-copy > h1:not(:has(.headline-line)),
+  .headline-line {
+    animation: headline var(--entrance) var(--opening-delay, 0ms);
+  }
+  .headline-line + .headline-line {
+    animation-delay: calc(var(--opening-delay, 0ms) + 1.4 * var(--beat));
+  }
+  .intro-copy > :is(p, ul, div) {
+    animation: lift var(--entrance) calc(var(--opening-delay, 0ms) + 1.7 * var(--beat));
+  }
+  .intro-copy > :is(ul, div):last-child {
+    animation-delay: calc(var(--opening-delay, 0ms) + 2.8 * var(--beat));
+  }
+  .intro-copy:not(.error-intro) > p:first-child {
+    animation: unfold var(--entrance) var(--opening-delay, 0ms);
+  }
+  .error-intro > p:first-child {
+    animation: numeral var(--entrance) var(--opening-delay, 0ms);
+  }
+
+  /* Unicamente na primeira interseção de cada composição. */
+  [data-entered][data-reveal="heading"],
+  [data-entered][data-reveal="cta"] h2 {
+    animation: headline var(--entrance);
+  }
+  [data-entered][data-reveal="cta"] :is(p, a) {
+    animation: lift var(--entrance) var(--beat);
+  }
+
+  [data-entered][data-reveal="portrait"]::before {
+    animation: unfold var(--entrance) var(--opening-delay, 0ms);
+  }
+  [data-entered][data-reveal="portrait"] > div,
+  [data-entered][data-reveal="photo"] {
+    animation: picture var(--entrance) calc(var(--opening-delay, 0ms) + var(--offset, 0ms));
+  }
+  [data-reveal="portrait"] { --offset: var(--beat); }
+  [data-entered][data-reveal="portrait"] img {
+    animation: settle 1050ms var(--ease-editorial) var(--opening-delay, 0ms) backwards;
+  }
+  [data-entered] > figcaption {
+    animation: lift var(--entrance) calc(2 * var(--beat) + var(--opening-delay, 0ms));
+  }
+  :nth-child(2) > [data-reveal="photo"] { --offset: var(--beat); }
+  :nth-child(3) > [data-reveal="photo"] { --offset: calc(2 * var(--beat)); }
+
+  [data-entered][data-reveal="collage"] > :first-child {
+    animation: lift var(--entrance) var(--opening-delay, 0ms);
+  }
+  [data-entered][data-reveal="collage"] > :last-child {
+    animation: foreground var(--entrance) calc(var(--opening-delay, 0ms) + 1.6 * var(--beat));
+  }
+
+  [data-entered][data-reveal="row"] {
+    animation: lift var(--entrance) calc(var(--opening-delay, 0ms) + var(--offset, 0ms));
+  }
+  :is([data-reveal="row"], [data-reveal="plan"]):nth-child(2) { --offset: var(--beat); }
+  :is([data-reveal="row"], [data-reveal="plan"]):nth-child(3) { --offset: calc(2 * var(--beat)); }
+  dl [data-entered] > dd { animation: unfold var(--entrance) var(--offset, 0ms); }
+  dl [data-reveal]:nth-child(4) { --offset: calc(2.5 * var(--beat)); }
+  dl [data-reveal]:nth-child(5) { --offset: calc(3 * var(--beat)); }
+
+  /* O traço segue o scroll. Datas e textos entram uma vez. */
+  .timeline::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 -1px;
+    width: 1px;
+    background: var(--color-brand-primary);
+    transform-origin: top;
+    transform: scaleY(var(--progress, 0));
+  }
+  .timeline > [data-entered]::before {
+    animation: marker 460ms var(--ease-editorial) backwards;
+  }
+  .timeline > [data-entered]:nth-child(2) { --offset: var(--beat); }
+  .timeline > [data-entered]:nth-child(n+3) { --offset: calc(1.5 * var(--beat)); }
+  .timeline > [data-entered] time { animation: year var(--entrance); }
+  .timeline > [data-entered] h3,
+  [data-entered][data-reveal="story"] h2 {
+    animation: headline var(--entrance) var(--offset, 0ms);
+  }
+  .timeline > [data-entered] p,
+  [data-entered][data-reveal="story"] :is(p, ul) {
+    animation: lift var(--entrance) calc(var(--beat) + var(--offset, 0ms));
+  }
+
+  [data-entered][data-reveal="plan"] {
+    transform-origin: center bottom;
+    animation: card-arrive var(--entrance) var(--offset, 0ms);
+    transition: box-shadow var(--quick);
+  }
+  [data-reveal="plan"]:focus-within {
+    box-shadow: 0 10px 32px #25314b12;
+  }
+
+  /* Os destinos de teclado e de âncoras ficam disponíveis imediatamente. */
+  main [data-reveal]:focus-within,
+  main :is([data-reveal], .intro-copy):focus-within > :is(div, p, h1, h2),
+  main .intro-copy:focus-within .headline-line {
+    opacity: 1 !important;
+    clip-path: none !important;
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .text-link, .footer-link, .story-link, #site-nav a {
+    position: relative;
+  }
+
+  :is(.text-link, .footer-link, .story-link, #site-nav a)::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 300ms var(--ease-editorial);
+  }
+
+  #site-nav a::after {
+    background: var(--color-brand-primary);
+    height: 2px;
+    bottom: -2px;
+  }
+
+  :is(.text-link, .footer-link, .story-link, #site-nav a):is(:focus-visible, [aria-current])::after {
+    transform-origin: left;
+    transform: scaleX(1);
+  }
+  .story-link[aria-current] { color: var(--color-action); }
+
+  :is(.action-button, .text-link, .footer-link, .project-card a, .contact-channel) svg,
+  header button svg {
+    transition: transform var(--quick);
+  }
+
+  .action-button { transition-property: background-color, border-color, color, translate, scale; }
+  :is(.action-button, .category-filter, header button):active { scale: .97; }
+  .category-filter { transition: scale var(--quick), border-color var(--quick); }
+
+  :is(.action-button, .text-link, .footer-link):focus-visible svg {
+    transform: translate(var(--arrow-x, 2px), var(--arrow-y, -2px));
+  }
+  .back-link, a[href="/"].action-button { --arrow-x: -3px; --arrow-y: 0; }
+  a[download], a[href$="#sites"] { --arrow-x: 0; --arrow-y: 3px; }
+
+  .contact-channel:focus-within > span svg { transform: scale(1.12); }
+  .project-card a span {
+    transition: color var(--quick), background-color var(--quick), border-color var(--quick);
+  }
+  .project-card a:focus-visible span {
+    color: white;
+    background: var(--color-action);
+    border-color: var(--color-action);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :is(.text-link, .footer-link, .story-link, #site-nav a):hover::after {
+      transform-origin: left;
+      transform: scaleX(1);
+    }
+    :is(.action-button, .text-link, .footer-link):hover svg {
+      transform: translate(var(--arrow-x, 2px), var(--arrow-y, -2px));
+    }
+    .contact-channel:has(a:hover) > span svg { transform: scale(1.12); }
+    [data-reveal="plan"]:has(a:hover) { box-shadow: 0 10px 32px #25314b12; }
+    .project-card a:hover span {
+      color: white;
+      background: var(--color-action);
+      border-color: var(--color-action);
+    }
+    .project-card a:hover svg { transform: translate(1px, -1px); }
+  }
+
+  @media (max-width: 859px) {
+    header button[aria-expanded="true"] svg { transform: rotate(90deg); }
+    #site-nav {
+      clip-path: inset(0);
+      transition: clip-path 260ms var(--ease-editorial), display 260ms allow-discrete;
+    }
+    #site-nav.hidden {
+      clip-path: inset(0 0 100%);
+      pointer-events: none;
+    }
+    @starting-style {
+      #site-nav.flex { clip-path: inset(0 0 100%); }
+    }
+    #site-nav a { animation: lift 320ms var(--ease-editorial) backwards; }
+    #site-nav a:nth-child(2) { animation-delay: 30ms; }
+    #site-nav a:nth-child(3) { animation-delay: 60ms; }
+    #site-nav a:nth-child(4) { animation-delay: 90ms; }
+    #site-nav a:nth-child(5) { animation-delay: 120ms; }
+  }
+
+  .faq-item[open] summary svg { animation: turn 240ms var(--ease-editorial); }
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .faq-item { interpolate-size: allow-keywords; }
+    .faq-item::details-content {
+      overflow-clip-margin: .5rem;
+      height: 0;
+      opacity: 0;
+      overflow: clip;
+      transition: height 300ms var(--ease-editorial), opacity 180ms ease,
+        content-visibility 300ms allow-discrete;
+    }
+    .faq-item[open]::details-content {
+      height: auto;
+      opacity: 1;
+    }
+  }
+}
+
+@keyframes turn {
+  from { opacity: .25; transform: rotate(-60deg); }
+}

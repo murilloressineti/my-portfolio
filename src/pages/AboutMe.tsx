@@ -1,10 +1,13 @@
+import { contacts } from "@/constants/site";
+
+import Timeline from "@/components/animations/Timeline";
+import { revealOnScroll } from "@/components/animations/revealOnScroll";
 import { Container, Section, SectionHeading } from "@/components/layout";
 import PersonalGallery from "@/components/sections/PersonalGallery";
 import Portrait from "@/components/sections/Portrait";
 import ResumeLink from "@/components/sections/ResumeLink";
 import SectionCTA from "@/components/sections/SectionCTA";
 import TextLink from "@/components/ui/TextLink";
-import { contacts } from "@/constants/site";
 
 const milestones = [
   {
@@ -59,18 +62,18 @@ const education = [
 
 export default function AboutMe() {
   return (
-    <div className="motion-safe:animate-page-in">
+    <div className="page-entry">
       <Section
         variant="light"
         spacing="none"
-        className="pt-[50px] pb-9 editorial-mobile:pt-[76px] editorial-mobile:pb-[58px]"
+        className="pt-12.5 pb-9 editorial-mobile:pt-19 editorial-mobile:pb-14.5"
       >
-        <Container className="grid items-start gap-[34px] editorial-mobile:grid-cols-2 editorial-mobile:gap-[38px] editorial-desktop:gap-[72px]">
-          <div className="space-y-5 text-[17px] leading-[1.8] text-muted">
-            <h1 className="mb-4 text-[55px] leading-[1.03] font-bold tracking-[-0.055em] text-ink editorial-mobile:text-[clamp(52px,6.3vw,90px)]">
+        <Container className="grid items-start gap-8.5 editorial-mobile:grid-cols-2 editorial-mobile:gap-9.5 editorial-desktop:gap-18">
+          <div className="intro-copy space-y-5 text-[17px] leading-[1.8] text-muted">
+            <h1 className="mb-4 text-[55px] leading-[1.03] font-bold tracking-editorial text-ink editorial-mobile:text-[clamp(52px,6.3vw,90px)]">
               Prazer, sou <em className="text-editorial">Murillo.</em>
             </h1>
-            <p className="max-w-[600px]">
+            <p className="max-w-150">
               Desenvolvedor de software, movido pela curiosidade e pela vontade
               de evoluir.
             </p>
@@ -91,7 +94,7 @@ export default function AboutMe() {
               atenção aos detalhes que direciona a carreira que venho
               construindo.
             </p>
-            <TextLink to={contacts.linkedin}>Acesse meu LinkedIn</TextLink>
+            <TextLink href={contacts.linkedin}>Acesse meu LinkedIn</TextLink>
           </div>
           <Portrait variant="about" />
         </Container>
@@ -111,30 +114,30 @@ export default function AboutMe() {
             size="editorial"
             className="mb-7 editorial-mobile:mb-11"
           />
-          <ol
-            className="ml-[67px] border-l border-[#9bb7d9] pl-5 editorial-mobile:ml-[145px] editorial-mobile:pl-11"
-            role="list"
+          <Timeline
+            className="ml-16.75 border-l border-[#9bb7d9] pl-5 editorial-mobile:ml-36.25 editorial-mobile:pl-11"
           >
             {milestones.map(({ year, title, description }) => (
               <li
                 key={year}
-                className="relative border-b border-line py-[23px] first:pt-0 before:absolute before:top-[30px] before:-left-[27px] before:size-[13px] before:rounded-full before:border-[3px] before:border-mist before:bg-brand-primary before:ring-1 before:ring-brand-primary first:before:top-1 editorial-mobile:grid editorial-mobile:grid-cols-[1fr_1.3fr] editorial-mobile:gap-8 editorial-mobile:py-[27px] editorial-mobile:before:top-[34px] editorial-mobile:before:-left-[51px] editorial-mobile:first:before:top-1.5 [&:first-child>time]:top-0"
+                {...revealOnScroll("milestone")}
+                className="relative border-b border-line py-5.75 first:pt-0 before:absolute before:top-7.5 before:-left-6.75 before:size-3.25 before:rounded-full before:border-3 before:border-mist before:bg-brand-primary before:ring-1 before:ring-brand-primary first:before:top-1 editorial-mobile:grid editorial-mobile:grid-cols-[1fr_1.3fr] editorial-mobile:gap-8 editorial-mobile:py-6.75 editorial-mobile:before:top-8.5 editorial-mobile:before:-left-12.75 editorial-mobile:first:before:top-1.5 [&:first-child>time]:top-0"
               >
                 <time
                   dateTime={year}
-                  className="absolute top-6 right-[calc(100%+32px)] font-bold tracking-[-0.04em] text-action editorial-mobile:top-[27px] editorial-mobile:right-[calc(100%+76px)] editorial-mobile:text-[22px]"
+                  className="absolute top-6 right-[calc(100%+32px)] font-bold tracking-[-0.04em] text-action editorial-mobile:top-6.75 editorial-mobile:right-[calc(100%+76px)] editorial-mobile:text-[22px]"
                 >
                   {year}
                 </time>
-                <h3 className="mb-2 text-[22px] leading-[1.08] font-bold tracking-[-0.055em] editorial-mobile:mb-0 editorial-mobile:text-2xl">
+                <h3 className="mb-2 text-[22px] leading-heading font-bold tracking-editorial editorial-mobile:mb-0 editorial-mobile:text-2xl">
                   {title}
                 </h3>
-                <p className="text-sm leading-[1.65] text-muted editorial-mobile:text-base">
+                <p className="text-sm leading-copy text-muted editorial-mobile:text-base">
                   {description}
                 </p>
               </li>
             ))}
-          </ol>
+          </Timeline>
         </Container>
       </Section>
       <Section>
@@ -154,19 +157,20 @@ export default function AboutMe() {
             {education.map(({ course, school, status }) => (
               <li
                 key={course}
-                className="border-t-2 border-brand-primary py-[22px]"
+                {...revealOnScroll("row")}
+                className="border-t-2 border-brand-primary py-5.5"
               >
                 <p className="my-2 text-[13px] font-bold tracking-[0.015em] text-action">
                   {status}
                 </p>
-                <h3 className="mb-3 text-[25px] leading-[1.08] font-bold tracking-[-0.055em]">
+                <h3 className="mb-3 text-[25px] leading-heading font-bold tracking-editorial">
                   {course}
                 </h3>
                 <p className="my-2 text-muted">{school}</p>
               </li>
             ))}
           </ul>
-          <div className="mt-[22px]">
+          <div className="mt-5.5">
             <ResumeLink variant="button" />
           </div>
         </Container>

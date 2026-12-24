@@ -1,4 +1,6 @@
 import type { Project } from "@/constants/projects";
+
+import { revealOnScroll } from "@/components/animations/revealOnScroll";
 import "./covers.css";
 
 export default function ProjectCover({ project, eager = false }: { project: Project; eager?: boolean }) {
@@ -7,6 +9,7 @@ export default function ProjectCover({ project, eager = false }: { project: Proj
 
   return (
     <div
+      {...revealOnScroll("cover")}
       className="project-cover"
       data-project={id}
       role="img"
@@ -14,7 +17,7 @@ export default function ProjectCover({ project, eager = false }: { project: Proj
     >
       <div className="cover-desktop">
         <div
-          className="flex h-[11px] items-center gap-1 px-0.5 pb-0.5"
+          className="flex h-2.75 items-center gap-1 px-0.5 pb-0.5"
           aria-hidden="true"
         >
           <i />

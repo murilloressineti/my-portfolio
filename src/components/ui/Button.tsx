@@ -4,11 +4,13 @@ import { SpinnerIcon } from "@phosphor-icons/react";
 import { Link, type LinkProps } from "react-router-dom";
 import { tv, type VariantProps } from "tailwind-variants";
 
+import { externalLinkProps } from "@/lib/externalLink";
+
 import Icon from "./Icon";
 
 const buttonVariants = tv({
   base: [
-    "group inline-flex shrink-0 items-center justify-center",
+    "action-button group inline-flex shrink-0 items-center justify-center",
     "gap-3.5 rounded-button cursor-pointer",
     "font-sans font-bold leading-tight",
     "transition-[background-color,border-color,color,translate] duration-200",
@@ -45,7 +47,7 @@ const buttonVariants = tv({
     size: {
       xs: "h-8 px-3 text-xs",
       sm: "h-9 px-4 text-sm",
-      md: "min-h-[50px] px-5 py-3 text-sm",
+      md: "min-h-12.5 px-5 py-3 text-sm",
       lg: "h-13 px-6 text-base",
       xl: "h-15 px-8 text-lg",
     },
@@ -70,7 +72,7 @@ const buttonVariants = tv({
     {
       iconOnly: true,
       size: "md",
-      class: "size-[50px]",
+      class: "size-12.5",
     },
     {
       iconOnly: true,
@@ -143,6 +145,9 @@ export default function Button(props: ButtonProps) {
     return (
       <Component
         {...linkProps}
+        {...(typeof linkProps.to === "string"
+          ? externalLinkProps(linkProps.to, linkProps.download)
+          : {})}
         className={buttonVariants({ variant, size, fullWidth, iconOnly, className })}
       >
         {leftIcon}
@@ -169,6 +174,7 @@ export default function Button(props: ButtonProps) {
     return (
       <Component
         {...anchorProps}
+        {...externalLinkProps(anchorProps.href, anchorProps.download)}
         className={buttonVariants({
           variant,
           size,

@@ -1,6 +1,6 @@
 import type { ComponentType, SVGProps } from "react";
-import type { Icon as PhosphorIcon, IconWeight } from "@phosphor-icons/react";
 
+import type { Icon as PhosphorIcon, IconWeight } from "@phosphor-icons/react";
 import { tv, type VariantProps } from "tailwind-variants";
 
 const iconVariants = tv({
