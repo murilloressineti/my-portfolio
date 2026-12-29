@@ -9,23 +9,25 @@ export default function NotFound() {
     <Section
       variant="light"
       spacing="none"
-      className="grid min-h-screen place-items-center py-section"
+      className="grid min-h-[calc(100svh-4.375rem)] place-items-center py-section editorial-mobile:min-h-[calc(100svh-5.5rem)]"
       aria-labelledby="not-found-title"
     >
-      <Container className="page-entry intro-copy error-intro flex flex-col items-center text-center">
-        <p
-          aria-hidden="true"
-          className="mb-8 text-[clamp(104px,22vw,264px)] leading-[0.9] font-bold tracking-[-0.09em] tabular-nums editorial-mobile:mb-12"
-        >
-          4<span className="text-editorial tracking-[-0.09em]">0</span>4
+      <Container className="page-entry intro-copy flex flex-col items-center text-center">
+        <p className="mb-5 text-xs font-bold tracking-widest text-brand-primary editorial-mobile:mb-6">
+          ERRO 404
         </p>
-        <h1 id="not-found-title" className="section-title mb-4.5">
-          <span className="sr-only">404. </span>Página não encontrada
-          <span className="text-brand-primary">.</span>
+        <h1
+          id="not-found-title"
+          className="mb-5 text-balance text-[clamp(38px,6.1vw,88px)] leading-heading font-bold tracking-editorial text-text-primary editorial-mobile:mb-6"
+        >
+          <span className="headline-line">Ops, parece que você</span>{" "}
+          <em className="headline-line font-serif font-normal text-brand-primary italic">
+            se perdeu no caminho.
+          </em>
         </h1>
-        <p className="max-w-110 text-lg leading-lead text-muted">
-          Talvez o endereço tenha mudado. Você pode voltar ao início ou conhecer
-          meus projetos.
+        <p className="max-w-125 text-pretty text-lg leading-lead text-text-secondary">
+          <span className="block">A página que você procura não está disponível.</span>{" "}
+          <span className="block">Que tal voltar ao início ou conhecer meus projetos?</span>
         </p>
         <div className="mt-7.5 flex w-full max-w-80 flex-col justify-center gap-3 min-[480px]:max-w-none min-[480px]:flex-row min-[480px]:flex-wrap">
           <Button as={Link} to="/" leftIcon={<Icon svg={ArrowLeftIcon} />}>

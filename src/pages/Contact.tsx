@@ -82,7 +82,7 @@ export default function Contact() {
                 <li
                   key={name}
                   {...revealOnScroll("row")}
-                  className="contact-channel grid grid-cols-[36px_minmax(0,1fr)] items-center gap-2.5 border-b border-line py-6 editorial-mobile:grid-cols-[42px_minmax(0,1fr)_auto] editorial-mobile:gap-4.5"
+                  className="contact-channel grid grid-cols-[36px_minmax(0,1fr)] items-center gap-2.5 border-b border-line py-6 editorial-mobile:grid-cols-[42px_minmax(0,1fr)_9rem] editorial-mobile:gap-4.5"
                 >
                   <span className="grid size-9 place-items-center rounded bg-mist text-action editorial-mobile:size-10.5">
                     <Icon svg={icon} size="lg" />
@@ -108,7 +108,7 @@ export default function Contact() {
                       name === "E-mail" ? label : `${label} no ${name}`
                     }
                     rightIcon={<Icon svg={ArrowUpRightIcon} />}
-                    className="col-start-2 min-h-11 justify-self-start px-3.5 py-2.5 editorial-mobile:col-start-auto editorial-mobile:max-w-33.5 editorial-desktop:max-w-none"
+                    className="col-start-2 min-h-11 w-36 max-w-full justify-between gap-2 justify-self-start px-3 py-2.5 editorial-mobile:col-start-auto"
                   >
                     {label}
                   </Button>
