@@ -9,12 +9,14 @@ type SectionCTAProps = {
   title: string;
   description: string;
   label: string;
+  background?: "paper" | "white";
 } & ({ to: string; href?: never } | { href: string; to?: never });
 
 export default function SectionCTA({
   title,
   description,
   label,
+  background = "paper",
   to,
   href,
 }: SectionCTAProps) {
@@ -22,7 +24,7 @@ export default function SectionCTA({
 
   return (
     <Section
-      variant="light"
+      variant={background === "white" ? "default" : "light"}
       spacing="none"
       className="border-t border-[#e3e0da] py-13.5 editorial-mobile:py-19"
     >
