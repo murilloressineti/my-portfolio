@@ -1,3 +1,5 @@
+import { InstitutionalWebsite, LandingPage } from "@/assets/images/services";
+
 import { contacts } from "./site";
 
 export const quoteMessage =
@@ -10,13 +12,15 @@ export function quoteUrl(message = quoteMessage) {
 export const solutions = [
   {
     title: "Site institucional",
+    illustration: InstitutionalWebsite,
     description: "Apresente sua empresa, seus produtos ou serviços e sua história em um ambiente digital profissional, facilitando o acesso às informações e aos canais de contato.",
-    tags: ["Pequenas empresas", "Profissionais autônomos", "Prestadores de serviços"],
+    examples: ["Pequenas empresas", "Profissionais autônomos", "Prestadores de serviços"],
   },
   {
     title: "Landing page",
+    illustration: LandingPage,
     description: "Uma página direcionada a um objetivo específico, como apresentar um serviço, divulgar uma oferta ou incentivar o visitante a entrar em contato.",
-    tags: ["Campanhas", "Divulgação de serviços", "Captação de contatos"],
+    examples: ["Campanhas", "Divulgação de serviços", "Captação de contatos"],
   },
 ];
 
@@ -26,7 +30,7 @@ export const benefits = [
     description: "Cada site é pensado de acordo com a identidade, os objetivos e as necessidades do negócio.",
   },
   {
-    title: "Experiência responsiva",
+    title: "Responsividade",
     description: "Desenvolvimento adaptado à navegação em computadores, tablets e celulares.",
   },
   {

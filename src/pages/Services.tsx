@@ -2,14 +2,12 @@ import { Link, useLocation } from "react-router-dom";
 import {
   ArrowDownIcon,
   ArrowUpRightIcon,
-  BrowserIcon,
   ChatCircleDotsIcon,
   CheckIcon,
   DeviceMobileIcon,
   FingerprintIcon,
   LayoutIcon,
   ListChecksIcon,
-  TargetIcon,
 } from "@phosphor-icons/react";
 
 import { projects } from "@/constants/projects";
@@ -34,7 +32,6 @@ import TextLink from "@/components/ui/TextLink";
 const commercialProjects = projects.filter(
   (project) => project.category === "sites",
 );
-const solutionIcons = [BrowserIcon, TargetIcon];
 const benefitIcons = [
   FingerprintIcon,
   DeviceMobileIcon,
@@ -80,16 +77,11 @@ function ServicesHero() {
             </Button>
           </div>
         </div>
-        <ProjectCollage />
+        <ProjectCollage coverComposition="expanded" />
       </Container>
     </Section>
   );
 }
-
-const solutionTitle =
-  "text-[32px] leading-heading font-bold tracking-editorial";
-const solutionIcon =
-  "mb-4 grid size-12 place-items-center rounded-[5px] border border-[#d7e2f1] bg-mist text-action";
 
 function ServiceOptions() {
   return (
@@ -101,41 +93,60 @@ function ServiceOptions() {
           align="left"
           maxWidth="full"
           description="Cada negócio possui necessidades diferentes. O desenvolvimento começa pela compreensão daquilo que você deseja comunicar e alcançar."
-          className="mb-7 editorial-mobile:mb-11"
+          className="mb-8 editorial-mobile:mb-12"
         />
-        <div className="grid editorial-mobile:grid-cols-2 editorial-mobile:gap-9">
-          {solutions.map(({ title, description, tags }, index) => (
-            <article {...revealOnScroll("row")} key={title} className="border-t border-line py-7">
-              <span className={solutionIcon}>
-                <Icon svg={solutionIcons[index]} className="size-6.75" />
-              </span>
-              <h3 className={solutionTitle}>{title}</h3>
-              <p className="text-muted">{description}</p>
-              <ul className="mt-6 flex flex-wrap gap-2">
-                {tags.map((tag) => (
+        <div className="grid gap-y-10 editorial-mobile:grid-cols-2 editorial-mobile:gap-x-7 editorial-mobile:gap-y-0 editorial-desktop:gap-x-10">
+          {solutions.map(({ title, description, illustration, examples }) => (
+            <article
+              {...revealOnScroll("row")}
+              key={title}
+              className="group grid min-w-0 editorial-mobile:row-span-4 editorial-mobile:grid-rows-subgrid"
+            >
+              <div className="aspect-572/183 overflow-hidden rounded-card">
+                <img
+                  src={illustration}
+                  alt=""
+                  width={572}
+                  height={183}
+                  loading="lazy"
+                  className="w-full motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-editorial motion-safe:group-hover:scale-[1.025]"
+                />
+              </div>
+              <h3 className="mt-5 text-[28px] leading-heading font-bold tracking-editorial editorial-desktop:mt-6 editorial-desktop:text-[32px]">
+                {title}
+              </h3>
+              <p className="mt-3 text-muted editorial-desktop:mt-4">{description}</p>
+              <ul
+                role="list"
+                className="mt-5 flex flex-col flex-wrap gap-x-5 gap-y-1.5 text-sm leading-copy text-muted sm:flex-row editorial-mobile:flex-col xl:flex-row"
+              >
+                {examples.map((example) => (
                   <li
-                    key={tag}
-                    className="rounded border border-line px-2.5 py-1.25 text-xs leading-copy text-muted"
+                    key={example}
+                    className="flex items-center gap-2 before:size-1.5 before:shrink-0 before:rounded-full before:bg-brand-primary"
                   >
-                    {tag}
+                    {example}
                   </li>
                 ))}
               </ul>
             </article>
           ))}
-          <article {...revealOnScroll("row")} className="grid border-t border-line py-7 editorial-mobile:col-span-2 editorial-mobile:grid-cols-[1fr_1.5fr] editorial-mobile:gap-10">
+          <article
+            {...revealOnScroll("row")}
+            className="grid items-start gap-y-4 rounded-card bg-paper p-5 sm:grid-cols-[auto_1fr] sm:gap-x-6 sm:p-8 editorial-mobile:col-span-2 editorial-mobile:mt-10 editorial-desktop:grid-cols-[auto_1fr_auto] editorial-desktop:gap-x-7 editorial-desktop:p-9"
+          >
+            <Icon svg={LayoutIcon} size="xl" color="brand" />
             <div>
-              <span className={solutionIcon}>
-                <Icon svg={LayoutIcon} className="size-6.75" />
-              </span>
-              <h3 className={solutionTitle}>Projetos personalizados</h3>
-            </div>
-            <div>
-              <p className="mb-5 text-muted">
+              <h3 className="text-2xl leading-heading font-bold tracking-editorial sm:text-[28px]">
+                Projetos personalizados
+              </h3>
+              <p className="mt-3 max-w-165 text-muted">
                 Desenvolvimento adaptado às necessidades de negócios que exigem
                 uma estrutura mais abrangente ou funcionalidades específicas,
                 com escopo definido individualmente.
               </p>
+            </div>
+            <div className="text-[15px] sm:col-start-2 editorial-desktop:col-start-3 editorial-desktop:self-center">
               <TextLink
                 href={quoteUrl(
                   "Olá, Murillo! Gostaria de conversar sobre um projeto personalizado para meu negócio.",
@@ -154,7 +165,7 @@ function ServiceOptions() {
 function Approach() {
   return (
     <Section>
-      <Container className="grid items-center gap-8.5 editorial-mobile:grid-cols-2 editorial-mobile:gap-9.5 editorial-desktop:gap-18">
+      <Container className="grid items-center gap-8.5 editorial-mobile:gap-9.5 editorial-desktop:grid-cols-2 editorial-desktop:gap-18">
         <div>
           <h2 {...revealOnScroll("heading")} className="section-title mb-4.5">
             Desenvolvido com cuidado. Pensado para{" "}
@@ -172,19 +183,25 @@ function Approach() {
             publicação.
           </p>
         </div>
-        <div className="grid editorial-mobile:grid-cols-2 editorial-mobile:gap-x-9">
-          {benefits.map(({ title, description }, index) => (
-            <article {...revealOnScroll("row")} key={title} className="border-t border-line py-5.5">
-              <h3 className="flex items-center gap-2.5 text-[23px] leading-heading font-bold tracking-[-0.035em]">
+        <div className="@container">
+          <div className="grid gap-x-8 gap-y-6 @min-[25rem]:grid-cols-2">
+            {benefits.map(({ title, description }, index) => (
+              <article
+                {...revealOnScroll("row")}
+                key={title}
+                className="flex min-w-0 flex-col items-start border-t border-line pt-5.5"
+              >
                 <Icon
                   svg={benefitIcons[index]}
-                  className="size-5.75 text-action editorial-mobile:size-6.25"
+                  className="mb-3.5 size-5.75 text-action editorial-mobile:size-6.25"
                 />
-                {title}
-              </h3>
-              <p className="text-muted">{description}</p>
-            </article>
-          ))}
+                <h3 className="mb-2.5 text-[23px] leading-heading font-bold tracking-[-0.035em]">
+                  {title}
+                </h3>
+                <p className="text-muted">{description}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </Container>
     </Section>
@@ -316,10 +333,13 @@ function ServicesFAQ() {
             Informações importantes para começar seu projeto com clareza.
           </p>
         </div>
-        <div className="border-t border-line">
-          {faq.map(({ title, description }) => (
+        <div className="border-t border-line [&>details:nth-child(3n+2)]:[--offset:var(--beat)] [&>details:nth-child(3n)]:[--offset:calc(2*var(--beat))]">
+          {faq.map(({ title, description }, index) => (
             <Accordion
               key={title}
+              {...revealOnScroll("row")}
+              name="services-faq"
+              open={index === 0 ? true : undefined}
               title={title}
               iconClassName="size-5.5"
               triggerClassName="gap-4.5 px-0 py-5.25 font-bold leading-copy motion-reduce:transition-none"
@@ -354,7 +374,7 @@ export default function Services() {
             }
             className="mb-7 editorial-mobile:mb-11"
           />
-          <ProjectGrid projects={commercialProjects} />
+          <ProjectGrid projects={commercialProjects} coverComposition="expanded" />
         </Container>
       </Section>
       <Approach />
@@ -365,6 +385,7 @@ export default function Services() {
         title="Vamos dar vida ao seu projeto?"
         description="Conte-me um pouco sobre seu negócio e o que você gostaria de construir."
         label="Solicitar orçamento pelo WhatsApp"
+        background="white"
         href={quoteUrl()}
       />
     </div>

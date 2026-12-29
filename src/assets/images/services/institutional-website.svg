@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="572" height="183" viewBox="0 0 572 183" fill="none">
+  <defs>
+    <linearGradient id="paper" x2="100%" y2="100%">
+      <stop stop-color="#eef3fb"/>
+      <stop offset="1" stop-color="#e3edfb"/>
+    </linearGradient>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M6.25 0v20M0 11.75h20" stroke="#bdd4f4" stroke-width=".5"/>
+    </pattern>
+    <radialGradient id="light">
+      <stop stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-30%" y="-40%" width="160%" height="200%">
+      <feDropShadow dy="5" stdDeviation="4.5" flood-color="#1e477f" flood-opacity=".14"/>
+    </filter>
+  </defs>
+
+  <rect width="572" height="183" fill="url(#paper)"/>
+  <rect width="572" height="183" fill="url(#grid)"/>
+  <ellipse cx="286" cy="91.5" rx="152" ry="121" fill="url(#light)"/>
+  <g stroke="#729fdd" stroke-linecap="round">
+    <path d="M286 13.5v153M113 91.5h326" stroke-dasharray="3 5"/>
+    <path d="M136 69.5h13v22m233-1h34v-23h16" stroke-dasharray="3 3"/>
+    <circle cx="136" cy="69.5" r="3.25" fill="white"/>
+    <circle cx="432" cy="67.5" r="3.25" fill="white"/>
+    <path d="M115 52.5h10m-5-5v10M392 29.5h8m-4-4v8m28 100h10m-5-5v10"/>
+  </g>
+
+  <g stroke="#3171c6" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="180" y="27.5" width="202" height="128" rx="5" fill="white" filter="url(#shadow)"/>
+    <path d="M180 45.5h202"/>
+    <path d="M191 36.5h.1m5.9 0h.1m5.9 0h.1" stroke-width="2.8"/>
+    <path d="M197 58.5h17M286 58.5h18m9 0h18m9 0h24" stroke-width="3"/>
+    <rect x="196" y="72.5" width="85" height="49" rx="2" fill="#e3edfb" stroke="none"/>
+    <circle cx="244" cy="86.5" r="5" fill="white"/>
+    <path d="M196 112.5l28-27 22 21 13-13 22 19v7a2 2 0 0 1-2 2h-81a2 2 0 0 1-2-2Z" fill="#9bbfe8" stroke="none"/>
+    <path d="M200 109.5l24-24 22 21m-6 6 19-19 18 16"/>
+    <path d="M295 79.5h54m-54 8h39" stroke-width="4.5"/>
+    <path d="M295 100.5h60m-60 6h56m-56 6h44" stroke="#a8c5eb" stroke-width="2.5"/>
+    <path d="M196 131.5h50v12h-50zm59 0h50v12h-50zm59 0h50v12h-50z" fill="#e3edfb" stroke="none"/>
+
+    <rect x="151" y="56.5" width="48" height="41" rx="4" fill="white" filter="url(#shadow)"/>
+    <path d="M162 75.5l13-10 13 10m-23-2v13h20v-13m-13 13v-10h6v10" stroke-width="1.75"/>
+    <rect x="349" y="97.5" width="68" height="41" rx="4" fill="white" filter="url(#shadow)"/>
+    <rect x="358" y="109.5" width="21" height="15" rx="2" fill="#e3edfb"/>
+    <path d="M358 110.5l10.5 8 10.5-8m8 4h20m-20 6h13"/>
+  </g>
+</svg>

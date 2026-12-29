@@ -162,7 +162,9 @@
   [data-entered][data-reveal="plan"] {
     transform-origin: center bottom;
     animation: card-arrive var(--entrance) var(--offset, 0ms);
-    transition: box-shadow var(--quick);
+  }
+  [data-reveal="plan"] {
+    transition: translate 280ms var(--ease-editorial), box-shadow 280ms var(--ease-editorial);
   }
   [data-reveal="plan"]:focus-within {
     box-shadow: 0 10px 32px #25314b12;
@@ -240,7 +242,10 @@
       transform: translate(var(--arrow-x, 2px), var(--arrow-y, -2px));
     }
     .contact-channel:has(a:hover) > span svg { transform: scale(1.12); }
-    [data-reveal="plan"]:has(a:hover) { box-shadow: 0 10px 32px #25314b12; }
+    [data-reveal="plan"]:hover {
+      translate: 0 -4px;
+      box-shadow: 0 10px 32px #25314b12;
+    }
     .project-card a:hover span {
       color: white;
       background: var(--color-action);
