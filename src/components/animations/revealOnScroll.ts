@@ -1,6 +1,6 @@
 type Presentation =
   | "heading" | "portrait" | "photo" | "collage" | "cover"
-  | "row" | "milestone" | "story" | "plan" | "cta";
+  | "row" | "gallery" | "milestone" | "story" | "plan" | "cta";
 
 let observer: IntersectionObserver | undefined;
 

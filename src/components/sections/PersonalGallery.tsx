@@ -24,7 +24,7 @@ export default function PersonalGallery() {
           {galleryItems.map(({ image, title, description, alt, position }) => (
             <figure
               key={title}
-              {...revealOnScroll("photo")}
+              {...revealOnScroll("gallery")}
               className="min-w-0 max-editorial-desktop:even:[--offset:var(--beat)] editorial-desktop:[&:nth-child(3n+2)]:[--offset:var(--beat)] editorial-desktop:[&:nth-child(3n)]:[--offset:calc(2*var(--beat))]"
             >
               <div className="group aspect-4/5 overflow-hidden rounded">

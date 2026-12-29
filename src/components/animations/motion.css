@@ -125,7 +125,7 @@
     animation: foreground var(--entrance) calc(var(--opening-delay, 0ms) + 1.6 * var(--beat));
   }
 
-  [data-entered][data-reveal="row"] {
+  [data-entered]:is([data-reveal="row"], [data-reveal="gallery"]) {
     animation: lift var(--entrance) calc(var(--opening-delay, 0ms) + var(--offset, 0ms));
   }
   :is([data-reveal="row"], [data-reveal="plan"]):nth-child(2) { --offset: var(--beat); }
