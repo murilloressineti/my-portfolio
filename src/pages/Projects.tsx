@@ -82,7 +82,7 @@ export default function Projects() {
           <p className="sr-only" role="status">
             {results.length} projetos
           </p>
-          <ProjectGrid animateFilter projects={results} heading="h2" category={active} />
+          <ProjectGrid coverComposition="expanded" animateFilter projects={results} heading="h2" category={active} />
         </Container>
       </Section>
       <SectionCTA

@@ -69,7 +69,7 @@ export default function Home() {
           />
           <div className="grid gap-8.75 editorial-mobile:grid-cols-2 editorial-mobile:gap-x-8.5 editorial-mobile:gap-y-13">
             {projects.slice(0, 4).map((project) => (
-              <ProjectCard key={project.id} project={project} />
+              <ProjectCard coverComposition="expanded" key={project.id} project={project} />
             ))}
           </div>
         </Container>

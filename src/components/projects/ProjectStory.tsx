@@ -1,7 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 
 import type { Project } from "@/constants/projects";
-import { imageMetadata } from "@/constants/image-metadata";
 
 import { revealOnScroll } from "@/components/animations/revealOnScroll";
 import { Container, Section } from "@/components/layout";
@@ -58,19 +57,6 @@ export default function ProjectStory({ project }: { project: Project }) {
               ) : <p>{content}</p>}
             </article>
           ))}
-          {project.id === "refund" && (
-            <div {...revealOnScroll("photo")} className="overflow-hidden rounded border border-line bg-paper">
-              <div aria-hidden="true" className="flex h-6 items-center gap-1.5 px-3">
-                <span className="size-2 rounded-full bg-[#ff605c]" />
-                <span className="size-2 rounded-full bg-[#ffbd44]" />
-                <span className="size-2 rounded-full bg-[#00ca4e]" />
-              </div>
-              <img src={project.imageSrc} alt={project.cover.alt} loading="lazy"
-                width={imageMetadata[project.imageSrc].width}
-                height={imageMetadata[project.imageSrc].height}
-                className="aspect-2/1 w-full object-cover object-top" />
-            </div>
-          )}
         </div>
       </Container>
     </Section>

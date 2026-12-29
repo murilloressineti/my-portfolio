@@ -73,7 +73,7 @@ function ProjectIntro({ project }: { project: Project }) {
               )}
             </div>
           </div>
-          <ProjectCover project={project} eager />
+          <ProjectCover project={project} composition="expanded" eager />
         </div>
       </Container>
     </Section>
@@ -93,7 +93,8 @@ export default function ProjectDetails() {
     );
   }
 
-  const project = projects.find((item) => item.id === id);
+  const projectIndex = projects.findIndex((item) => item.id === id);
+  const project = projects[projectIndex];
   if (!project) {
     return (
       <Section variant="light">
@@ -105,30 +106,36 @@ export default function ProjectDetails() {
     );
   }
 
-  const related = projects.filter((item) => item.id !== id).slice(0, 2);
+  const related = Array.from(
+    { length: Math.min(2, projects.length - 1) },
+    (_, offset) => projects[(projectIndex + offset + 1) % projects.length],
+  );
   return (
     <div key={id} className="page-entry">
       <ProjectIntro project={project} />
       <ProjectStory project={project} />
-      <Section variant="light">
-        <Container>
-          <SectionHeading
-            title="Veja outros projetos."
-            align="left"
-            maxWidth="full"
-            size="editorial"
-            titleClassName="editorial-mobile:mb-4.5"
-            className="mb-7 max-editorial-mobile:gap-4.5 editorial-mobile:mb-11"
-            action={<TextLink to="/projetos">Ver todos os projetos</TextLink>}
-          />
-          <ProjectGrid projects={related} />
-        </Container>
-      </Section>
+      {related.length > 0 && (
+        <Section variant="light">
+          <Container>
+            <SectionHeading
+              title="Veja outros projetos."
+              align="left"
+              maxWidth="full"
+              size="editorial"
+              titleClassName="editorial-mobile:mb-4.5"
+              className="mb-7 max-editorial-mobile:gap-4.5 editorial-mobile:mb-11"
+              action={<TextLink to="/projetos">Ver todos os projetos</TextLink>}
+            />
+            <ProjectGrid projects={related} coverComposition="expanded" />
+          </Container>
+        </Section>
+      )}
       {project.category === "sites" ? (
         <SectionCTA
           title="Vamos dar vida ao seu projeto?"
           description="Conheça as possibilidades de desenvolvimento de um site para seu negócio."
           label="Conhecer serviços"
+          background="white"
           to="/servicos"
         />
       ) : (
@@ -136,6 +143,7 @@ export default function ProjectDetails() {
           title="Vamos construir algo juntos?"
           description="Estou aberto a novas oportunidades e desafios."
           label="Vamos conversar"
+          background="white"
           to="/contato"
         />
       )}

@@ -6,22 +6,23 @@ import type { Project } from "@/constants/projects";
 
 import { Icon } from "@/components/ui";
 
-import ProjectCover from "./ProjectCover";
+import ProjectCover, { type CoverComposition } from "./ProjectCover";
 import ProjectTags from "./ProjectTags";
 
 interface ProjectCardProps {
   project: Project;
+  coverComposition?: CoverComposition;
   heading?: "h2" | "h3";
   category?: Project["category"];
 }
 
-export default function ProjectCard({ project, heading: Heading = "h3", category }: ProjectCardProps) {
+export default function ProjectCard({ project, heading: Heading = "h3", category, coverComposition }: ProjectCardProps) {
   const present = useIsPresent();
 
   return (
     <article inert={!present} className="project-card min-w-0">
       <Link state={category ? { category } : null} to={`/projetos/${project.id}`} className="block" aria-label={`Conhecer ${project.title}`}>
-        <ProjectCover project={project} />
+        <ProjectCover project={project} composition={coverComposition} />
         <p className="mt-3.5 mb-2 flex items-center gap-2 text-xs leading-copy text-muted before:size-1.75 before:rounded-full before:bg-brand-primary editorial-mobile:mt-4.75">
           {project.kind}
         </p>
