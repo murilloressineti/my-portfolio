@@ -9,16 +9,17 @@ import "./covers.css";
 interface ProjectCoverProps {
   project: Project;
   eager?: boolean;
+  inCollage?: boolean;
 }
 
-export default function ProjectCover({ project, eager = false }: ProjectCoverProps) {
+export default function ProjectCover({ project, eager = false, inCollage = false }: ProjectCoverProps) {
   const { cover, thumbnail } = project;
   const loading = eager ? "eager" : "lazy";
   const palette = { "--cover-color": thumbnail.color } as CSSProperties;
 
   return (
     <div
-      {...revealOnScroll("cover")}
+      {...(!inCollage && revealOnScroll("cover"))}
       className="project-cover relative isolate aspect-16/10 overflow-hidden rounded-[5px] border border-black/5 bg-linear-to-br from-[color-mix(in_srgb,var(--cover-color),white_25%)] to-[color-mix(in_srgb,var(--cover-color),black_8%)]"
       style={palette}
       role="img"

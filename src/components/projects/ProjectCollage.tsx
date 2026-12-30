@@ -17,7 +17,7 @@ export default function ProjectCollage({ className = "" }: { className?: string 
             key={project.id}
             className="absolute rounded-md p-px first:top-2.5 first:left-0 first:w-4/5 first:shadow-[0_9px_30px_#323b4c14] last:top-[38%] last:right-0 last:w-[76%] last:shadow-[0_14px_40px_#323b4c22]"
           >
-            <ProjectCover project={project} />
+            <ProjectCover project={project} inCollage />
           </div>
         ))}
     </div>

@@ -20,12 +20,12 @@
     --start: calc(var(--opening-delay, 0ms) + var(--cover-delay, 0ms));
   }
 
-  [data-entered].project-cover .cover-desktop {
+  [data-entered]:is(.project-cover, .project-collage) .cover-desktop {
     animation: desktop-settle var(--reveal-time) var(--ease-editorial) var(--start) backwards;
   }
 
-  [data-entered].project-cover .cover-phone {
-    animation: phone-settle var(--reveal-time) var(--ease-editorial) calc(var(--start) + 110ms) backwards;
+  [data-entered]:is(.project-cover, .project-collage) .cover-phone {
+    animation: phone-settle var(--reveal-time) var(--ease-editorial) calc(var(--start) + var(--beat)) backwards;
   }
 }
 

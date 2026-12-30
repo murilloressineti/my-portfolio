@@ -24,6 +24,11 @@
   to { clip-path: inset(0); }
 }
 
+@keyframes reveal-edge {
+  from { clip-path: inset(var(--reveal-top, -25%) -100vw var(--reveal-bottom, -25%)); }
+  to { clip-path: inset(-25% -100vw); }
+}
+
 @keyframes settle {
   from { transform: scale(1.075); }
 }
@@ -92,6 +97,10 @@
     animation: numeral var(--entrance) var(--opening-delay, 0ms);
   }
 
+  /* A rolagem não herda a espera da abertura inicial. */
+  [data-entered="scroll"] { --opening-delay: 0ms; }
+  [data-reveal-edge] { animation: reveal-edge 320ms var(--ease-editorial); }
+
   /* Unicamente na primeira interseção de cada composição. */
   [data-entered][data-reveal="heading"],
   [data-entered][data-reveal="cta"] h2 {
@@ -112,7 +121,7 @@
   [data-entered][data-reveal="portrait"] img {
     animation: settle 1050ms var(--ease-editorial) var(--opening-delay, 0ms) backwards;
   }
-  [data-entered] > figcaption {
+  [data-entered][data-reveal="portrait"] > figcaption {
     animation: lift var(--entrance) calc(2 * var(--beat) + var(--opening-delay, 0ms));
   }
   :nth-child(2) > [data-reveal="photo"] { --offset: var(--beat); }
@@ -122,7 +131,8 @@
     animation: lift var(--entrance) var(--opening-delay, 0ms);
   }
   [data-entered][data-reveal="collage"] > :last-child {
-    animation: foreground var(--entrance) calc(var(--opening-delay, 0ms) + 1.6 * var(--beat));
+    --cover-delay: calc(1.6 * var(--beat));
+    animation: foreground var(--entrance) calc(var(--opening-delay, 0ms) + var(--cover-delay));
   }
 
   [data-entered]:is([data-reveal="row"], [data-reveal="gallery"]) {
@@ -136,8 +146,7 @@
     .services-options [data-reveal="row"]:nth-child(2) { --offset: var(--beat); }
   }
   dl [data-entered] > dd { animation: unfold var(--entrance) var(--offset, 0ms); }
-  dl [data-reveal]:nth-child(4) { --offset: calc(2.5 * var(--beat)); }
-  dl [data-reveal]:nth-child(5) { --offset: calc(3 * var(--beat)); }
+  dl [data-reveal]:nth-child(n+3) { --offset: var(--beat); }
 
   /* O traço segue o scroll. Datas e textos entram uma vez. */
   .timeline::before {
