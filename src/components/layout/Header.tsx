@@ -59,12 +59,13 @@ export default function Header() {
         <button
           ref={toggle}
           type="button"
+          aria-label={open ? "Fechar menu" : "Abrir menu"}
           aria-controls="site-nav"
           aria-expanded={open}
           onClick={() => setOpenAt(open ? null : location)}
           className="flex min-h-11 items-center gap-1 rounded-[5px] border border-line px-3 font-bold min-[860px]:hidden"
         >
-          Menu <Icon svg={ListIcon} />
+          <Icon svg={ListIcon} />
         </button>
         <nav
           id="site-nav"

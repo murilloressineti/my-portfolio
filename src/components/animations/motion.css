@@ -130,6 +130,11 @@
   }
   :is([data-reveal="row"], [data-reveal="plan"]):nth-child(2) { --offset: var(--beat); }
   :is([data-reveal="row"], [data-reveal="plan"]):nth-child(3) { --offset: calc(2 * var(--beat)); }
+  .services-options { --opening-delay: 0ms; }
+  .services-options [data-reveal="row"] { --offset: 0ms; }
+  @media (min-width: 47.5625rem) {
+    .services-options [data-reveal="row"]:nth-child(2) { --offset: var(--beat); }
+  }
   dl [data-entered] > dd { animation: unfold var(--entrance) var(--offset, 0ms); }
   dl [data-reveal]:nth-child(4) { --offset: calc(2.5 * var(--beat)); }
   dl [data-reveal]:nth-child(5) { --offset: calc(3 * var(--beat)); }

@@ -126,7 +126,7 @@ export default function Home() {
               Conheça meus serviços
             </Button>
           </div>
-          <ProjectCollage />
+          <ProjectCollage coverComposition="expanded" />
         </Container>
       </Section>
       <SectionCTA

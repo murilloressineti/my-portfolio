@@ -4,6 +4,7 @@ import {
   ArrowUpRightIcon,
   ChatCircleDotsIcon,
   CheckIcon,
+  ClockIcon,
   DeviceMobileIcon,
   FingerprintIcon,
   LayoutIcon,
@@ -46,13 +47,15 @@ function ServicesHero() {
     <Section
       variant="light"
       spacing="none"
-      className="pt-12 pb-15.5 editorial-mobile:pt-19 editorial-mobile:pb-21"
+      className="page-entry pt-12 pb-15.5 editorial-mobile:pt-19 editorial-mobile:pb-21"
     >
       <Container className="grid items-center gap-8.5 editorial-mobile:grid-cols-[1.1fr_0.9fr] editorial-mobile:gap-9.5 editorial-desktop:grid-cols-[1.27fr_0.85fr] editorial-desktop:gap-16">
         <div className="intro-copy">
           <h1 className="mb-7 text-[clamp(52px,11.7vw,75px)] leading-[0.965] font-bold tracking-[-0.075em] editorial-mobile:text-[clamp(55px,7.3vw,104px)]">
             <span className="headline-line">Seu negócio,</span>{" "}
-            <span className="headline-line">presente no <em className="text-editorial">digital.</em></span>
+            <span className="headline-line">
+              presente no <em className="text-editorial">digital.</em>
+            </span>
           </h1>
           <p className="max-w-150 text-lg leading-lead text-muted editorial-mobile:text-xl editorial-mobile:leading-lead">
             Desenvolvo sites institucionais e landing pages personalizados para
@@ -85,9 +88,10 @@ function ServicesHero() {
 
 function ServiceOptions() {
   return (
-    <Section className="border-t border-line">
+    <Section className="services-options border-t border-line">
       <Container>
         <SectionHeading
+          {...revealOnScroll("heading", "scroll-only")}
           title="Um site para cada objetivo."
           size="editorial"
           align="left"
@@ -98,7 +102,7 @@ function ServiceOptions() {
         <div className="grid gap-y-10 editorial-mobile:grid-cols-2 editorial-mobile:gap-x-7 editorial-mobile:gap-y-0 editorial-desktop:gap-x-10">
           {solutions.map(({ title, description, illustration, examples }) => (
             <article
-              {...revealOnScroll("row")}
+              {...revealOnScroll("row", "scroll-only")}
               key={title}
               className="group grid min-w-0 editorial-mobile:row-span-4 editorial-mobile:grid-rows-subgrid"
             >
@@ -115,7 +119,9 @@ function ServiceOptions() {
               <h3 className="mt-5 text-[28px] leading-heading font-bold tracking-editorial editorial-desktop:mt-6 editorial-desktop:text-[32px]">
                 {title}
               </h3>
-              <p className="mt-3 text-muted editorial-desktop:mt-4">{description}</p>
+              <p className="mt-3 text-muted editorial-desktop:mt-4">
+                {description}
+              </p>
               <ul
                 role="list"
                 className="mt-5 flex flex-col flex-wrap gap-x-5 gap-y-1.5 text-sm leading-copy text-muted sm:flex-row editorial-mobile:flex-col xl:flex-row"
@@ -132,7 +138,7 @@ function ServiceOptions() {
             </article>
           ))}
           <article
-            {...revealOnScroll("row")}
+            {...revealOnScroll("row", "scroll-only")}
             className="grid items-start gap-y-4 rounded-card bg-paper p-5 sm:grid-cols-[auto_1fr] sm:gap-x-6 sm:p-8 editorial-mobile:col-span-2 editorial-mobile:mt-10 editorial-desktop:grid-cols-[auto_1fr_auto] editorial-desktop:gap-x-7 editorial-desktop:p-9"
           >
             <Icon svg={LayoutIcon} size="xl" color="brand" />
@@ -253,31 +259,37 @@ function Plans() {
           description="Diferentes possibilidades de contratação, de acordo com as necessidades e a complexidade de cada projeto."
           className="mb-7 editorial-mobile:mb-11"
         />
-        <div className="grid gap-4.5 editorial-mobile:grid-cols-3">
+        <div className="grid gap-4.5 editorial-mobile:grid-cols-3 editorial-mobile:gap-y-0">
           {plans.map((plan) => (
             <article
               key={plan.title}
               {...revealOnScroll("plan")}
-              className={
+              className={`relative flex min-w-0 flex-col rounded-card editorial-mobile:row-span-6 editorial-mobile:grid editorial-mobile:grid-rows-subgrid ${
                 plan.recommended
-                  ? "flex min-w-0 flex-col rounded-card border-2 border-brand-primary bg-plan-highlight px-4.75 py-5.5 editorial-desktop:px-6.25 editorial-desktop:py-7"
-                  : "flex min-w-0 flex-col rounded-card border border-line bg-white px-5 py-5.75 editorial-desktop:px-6.5 editorial-desktop:py-7.25"
-              }
+                  ? "border-2 border-brand-primary bg-plan-highlight px-4.75 py-5.5 editorial-desktop:px-6.25 editorial-desktop:py-7"
+                  : "border border-line bg-white px-5 py-5.75 editorial-desktop:px-6.5 editorial-desktop:py-7.25"
+              }`}
             >
               {plan.recommended && (
-                <p className="mb-3 text-xs leading-copy font-bold text-action">
+                <p className="absolute -top-0.5 -right-0.5 rounded-tr-card rounded-bl-card bg-brand-primary px-3 py-1 text-xs leading-4 font-bold text-white">
                   Recomendado
                 </p>
               )}
               <h3 className="text-[27px] leading-heading font-bold tracking-editorial">
                 {plan.title}
               </h3>
-              {plan.startingAt && (
-                <p className="text-sm leading-copy text-muted">A partir de</p>
-              )}
-              <p className="mt-2.5 mb-5 text-[44px] leading-[1.1] font-bold tracking-[-0.06em] editorial-mobile:text-[34px] editorial-desktop:text-[42px]">
-                {plan.price}
-              </p>
+              <div className="text-sm leading-copy text-muted">
+                {plan.startingAt && "A partir de"}
+              </div>
+              <div>
+                <p className="mt-2.5 text-[44px] leading-[1.1] font-bold tracking-[-0.06em] editorial-mobile:text-[34px] editorial-desktop:text-[42px]">
+                  {plan.price}
+                </p>
+                <p className="mt-2 mb-5 flex items-center gap-2 text-sm leading-copy text-muted">
+                  <Icon svg={ClockIcon} size="sm" />
+                  {plan.deliveryEstimate}
+                </p>
+              </div>
               <p className="mb-5 text-sm leading-copy text-muted">
                 {plan.description}
               </p>
@@ -328,7 +340,9 @@ function ServicesFAQ() {
     <Section variant="light">
       <Container className="grid gap-3.5 editorial-mobile:grid-cols-[0.7fr_1.3fr] editorial-mobile:gap-16.5">
         <div>
-          <h2 {...revealOnScroll("heading")} className="section-title mb-4.5">Dúvidas frequentes.</h2>
+          <h2 {...revealOnScroll("heading")} className="section-title mb-4.5">
+            Dúvidas frequentes.
+          </h2>
           <p className="text-muted">
             Informações importantes para começar seu projeto com clareza.
           </p>
@@ -356,10 +370,16 @@ function ServicesFAQ() {
 
 export default function Services() {
   return (
-    <div className="page-entry">
+    <div>
       <ServicesHero />
       <ServiceOptions />
-      <Section id="sites" data-scroll-anchor tabIndex={-1} variant="light" className="scroll-mt-6">
+      <Section
+        id="sites"
+        data-scroll-anchor
+        tabIndex={-1}
+        variant="light"
+        className="scroll-mt-6"
+      >
         <Container>
           <SectionHeading
             title="Conheça meu trabalho."
@@ -374,7 +394,11 @@ export default function Services() {
             }
             className="mb-7 editorial-mobile:mb-11"
           />
-          <ProjectGrid projects={commercialProjects} coverComposition="expanded" />
+          <ProjectGrid
+            projects={commercialProjects}
+            showTechnologies={false}
+            coverComposition="expanded"
+          />
         </Container>
       </Section>
       <Approach />

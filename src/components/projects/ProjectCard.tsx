@@ -11,12 +11,13 @@ import ProjectTags from "./ProjectTags";
 
 interface ProjectCardProps {
   project: Project;
+  showTechnologies?: boolean;
   coverComposition?: CoverComposition;
   heading?: "h2" | "h3";
   category?: Project["category"];
 }
 
-export default function ProjectCard({ project, heading: Heading = "h3", category, coverComposition }: ProjectCardProps) {
+export default function ProjectCard({ project, heading: Heading = "h3", category, coverComposition, showTechnologies = true }: ProjectCardProps) {
   const present = useIsPresent();
 
   return (
@@ -34,7 +35,7 @@ export default function ProjectCard({ project, heading: Heading = "h3", category
         </div>
       </Link>
       <p className="mt-2.5 max-w-127.5 text-[15px] text-muted">{project.description}</p>
-      <ProjectTags techs={project.techs} />
+      {showTechnologies && <ProjectTags techs={project.techs} />}
     </article>
   );
 }
