@@ -1,6 +1,6 @@
 # Murillo Ressineti | Portfolio
 
-Portfólio pessoal desenvolvido com foco em **performance**, **escalabilidade** e **experiência do usuário (UX)**. A aplicação utiliza **React** e **TypeScript** para construir a interface, apresentando **animações fluidas via Framer Motion** e uma **arquitetura de componentes modular** e reaproveitável.
+Portfólio pessoal desenvolvido para apresentar minha trajetória profissional, projetos, conhecimentos técnicos e serviços de desenvolvimento web. A aplicação utiliza **React** e **TypeScript**, combinando uma **arquitetura de componentes modular e reutilizável**, **animações fluidas** e uma identidade visual própria, com foco em **responsividade**, **acessibilidade** e **experiência do usuário (UX)**.
 
 ---
 
@@ -9,14 +9,17 @@ Portfólio pessoal desenvolvido com foco em **performance**, **escalabilidade** 
 Aqui estão as tecnologias utilizadas no desenvolvimento deste projeto:
 
 * **Framework & Core:** React + Vite + TypeScript.
-* **Tailwind CSS:** Estilização responsiva e consistente.
-    * **CVA (Class Variance Authority):** Construção de componentes polimórficos com múltiplas variantes (ex: Botões e Tags).
-    * **Clsx & Tailwind-Merge:** Gerenciamento inteligente de classes dinâmicas sem conflitos de especificidade.
-* **Animação:** **Framer Motion** Animações de scroll e AnimatePresence.
+* **Tailwind CSS:** Estilização responsiva, design tokens e consistência visual.
+    * **Tailwind Variants:** Gerenciamento de variantes e composição de estilos em componentes reutilizáveis.
+* **Animações:**
+    * **Motion:** Animações de entrada, transições entre páginas e interações durante a navegação.
 * **Experiência de Navegação:**
-    * **React Router Dom:** Gerenciamento de rotas e navegação SPA.
-    * **Embla Carousel:** Carrossel otimizados para mobile.
-    * **Sonner:** Sistema de notificações (Toasts) minimalista.
+    * **React Router DOM:** Gerenciamento de rotas e navegação SPA.
+* **Identidade Visual:**
+    * **Phosphor Icons:** Biblioteca de ícones.
+    * **Manrope & Lora:** Tipografia utilizada na identidade visual do projeto.
+* **Qualidade de Código:**
+    * **ESLint:** Análise estática e padronização do código.
 
 ---
 
