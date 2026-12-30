@@ -1,68 +1,46 @@
-import {
-  Family,
-  Football,
-  Gaming,
-  Gym,
-  PlayingGuitar,
-  Reading,
-} from "../assets/images/gallery";
+import { Family, Football, Gaming, Gym, PlayingGuitar, Reading } from "@/assets/images/gallery";
 
-export interface GalleryItem {
-  image: string;
-  title: string;
-  textPosition: "top" | "bottom";
-  desktopOrder?: number;
-  mobileOrder?: number;
-}
-
-// Interesses e ordem de exibição
-export const galleryItems: GalleryItem[] = [
+export const galleryItems = [
   {
     image: PlayingGuitar,
-    title:
-      "Guitarrista formado pela EM&T, encontrei na música uma das minhas principais formas de expressão.",
-    textPosition: "bottom",
-    desktopOrder: 1,
-    mobileOrder: 2,
+    title: "Música",
+    description: "A guitarra é uma das minhas formas favoritas de expressão.",
+    alt: "Murillo tocando guitarra",
+    position: "object-top",
   },
   {
     image: Family,
-    title:
-      "Meu ponto de equilíbrio. Onde recarrego a energia e lembro do que realmente importa.",
-    textPosition: "top",
-    desktopOrder: 2,
-    mobileOrder: 1,
+    title: "Família",
+    description: "Com quem compartilho a vida e a vontade de crescer.",
+    alt: "Murillo em um momento com a família",
+    position: "object-center",
   },
   {
     image: Gaming,
-    title:
-      "Nos jogos encontro diversão, boas histórias e uma forma de desacelerar fora da rotina.",
-    textPosition: "bottom",
-    desktopOrder: 3,
-    mobileOrder: 3,
+    title: "Games",
+    description: "Uma forma de explorar novos mundos e me divertir.",
+    alt: "Registro pessoal de um momento de jogo",
+    position: "object-center",
   },
   {
     image: Gym,
-    title:
-      "Treinar me traz foco e disciplina, essenciais para manter a saúde física e mental em dia.",
-    textPosition: "top",
-    desktopOrder: 4,
-    mobileOrder: 4,
+    title: "Musculação",
+    description: "Constância, disciplina e equilíbrio físico e mental.",
+    alt: "Registro de treino de Murillo",
+    position: "object-[center_65%]",
   },
   {
     image: Reading,
-    title:
-      "Autodesenvolvimento, espiritualidade, negócios e ficção. Ler me ajuda a evoluir como pessoa e profissional.",
-    textPosition: "bottom",
-    desktopOrder: 5,
-    mobileOrder: 5,
+    title: "Leitura",
+    description: "Novas perspectivas, reflexões e descobertas.",
+    alt: "Registro pessoal de leitura",
+    position: "object-[center_60%]",
   },
   {
     image: Football,
-    title:
-      "Me conecto com o esporte desde cedo. Suas histórias de superação sempre me inspiram.",
-    textPosition: "top",
-    desktopOrder: 6,
-    mobileOrder: 6,
+    title: "Esportes",
+    description: "Uma paixão de infância que continua me inspirando.",
+    alt: "Registro pessoal de futebol",
+    position: "object-center",
   },
 ];

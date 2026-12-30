@@ -1,67 +1,49 @@
-import { motion, MotionConfig } from "framer-motion";
+import { ArrowLeftIcon } from "@phosphor-icons/react/dist/csr/ArrowLeft";
+import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/csr/ArrowUpRight";
 import { Link } from "react-router-dom";
 
-import { fadeUp } from "@/lib/motion";
-
-import { Section } from "../components/layout";
-import { Button, Icon, Text } from "../components/ui";
-
-import { ArrowUpRight } from "@assets/icons";
+import { Container, Section } from "@/components/layout";
+import { Button, Icon } from "@/components/ui";
 
 export default function NotFound() {
   return (
-    <MotionConfig reducedMotion="user">
-      <div data-reduced-motion>
-        <Section
-          id="not-found"
-          className="flex min-h-[90vh] flex-col items-center justify-center text-left"
+    <Section
+      variant="light"
+      spacing="none"
+      className="grid min-h-[calc(100svh-4.375rem)] place-items-center py-section editorial-mobile:min-h-[calc(100svh-5.5rem)]"
+      aria-labelledby="not-found-title"
+    >
+      <Container className="page-entry intro-copy flex flex-col items-center text-center">
+        <p className="mb-5 text-xs font-bold tracking-widest text-brand-primary editorial-mobile:mb-6">
+          ERRO 404
+        </p>
+        <h1
+          id="not-found-title"
+          className="mb-5 text-balance text-[clamp(38px,6.1vw,88px)] leading-heading font-bold tracking-editorial text-text-primary editorial-mobile:mb-6"
         >
-          {/* Mensagem de página não encontrada */}
-          <div className="flex flex-col gap-6 max-w-190 mx-auto">
-            <motion.div {...fadeUp}>
-              <Text as="h1" variant="h2" className="text-3xl md:text-3xl lg:text-4xl uppercase font-normal">
-                <strong className="font-semibold">Ops!</strong> Parece que você se
-                perdeu no caminho.
-              </Text>
-            </motion.div>
-            <motion.div {...fadeUp} transition={{ delay: 0.4 }}>
-              <Text variant="body-lg" className="text-text-secondary">
-                A página que você procura não existe ou foi movida. Use os botões abaixo para continuar navegando pelo portfólio.
-              </Text>
-            </motion.div>
-          </div>
-          
-          {/* Opções de navegação */}
-          <motion.div
-            {...fadeUp}
-            transition={{ delay: 0.6 }}
-            className="flex flex-col md:flex-row gap-4 justify-center mt-12 md:mt-18 w-full"
+          <span className="headline-line">Ops, parece que você</span>{" "}
+          <em className="headline-line font-serif font-normal text-brand-primary italic">
+            se perdeu no caminho.
+          </em>
+        </h1>
+        <p className="max-w-125 text-pretty text-lg leading-lead text-text-secondary">
+          <span className="block">A página que você procura não está disponível.</span>{" "}
+          <span className="block">Que tal voltar ao início ou conhecer meus projetos?</span>
+        </p>
+        <div className="mt-7.5 flex w-full max-w-80 flex-col justify-center gap-3 min-[480px]:max-w-none min-[480px]:flex-row min-[480px]:flex-wrap">
+          <Button as={Link} to="/" leftIcon={<Icon svg={ArrowLeftIcon} />}>
+            Voltar ao início
+          </Button>
+          <Button
+            as={Link}
+            to="/projetos"
+            variant="secondary"
+            rightIcon={<Icon svg={ArrowUpRightIcon} />}
           >
-            <Button
-              as={Link}
-              to="/"
-              variant="primary"
-              className="justify-center py-4.5 md:w-65 whitespace-nowrap"
-            >
-              Voltar ao Início
-              <Icon
-                svg={ArrowUpRight}
-                className="fill-neutral-white"
-                animate="rotate"
-              />
-            </Button>
-            <Button
-              as={Link}
-              to="/projetos"
-              variant="secondary"
-              className="justify-center py-4.5 md:w-65 whitespace-nowrap"
-            >
-              Ver projetos
-              <Icon svg={ArrowUpRight} animate="rotate" />
-            </Button>
-          </motion.div>
-        </Section>
-      </div>
-    </MotionConfig>
+            Explorar projetos
+          </Button>
+        </div>
+      </Container>
+    </Section>
   );
 }

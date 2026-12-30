@@ -1,276 +1,251 @@
-import * as Images from "../assets/images/projects";
-import type { AvailableTechs } from "../components/ui/Tag";
 
-// Estrutura dos dados de projetos
-export interface ProjectContent {
-  title: string;
-  items: string[];
-}
+import * as Images from "@/assets/images/projects";
 
-export interface Project {
+export type Technology =
+  | "React"
+  | "TypeScript"
+  | "Node.js"
+  | "PostgreSQL"
+  | "Tailwind CSS"
+  | "Axios"
+  | "HTML"
+  | "CSS"
+  | "JavaScript";
+
+interface ProjectBase {
   id: string;
   title: string;
   description: string;
-  imageSrc: string;
-  imageDetails: string;
-  githubUrl?: string;
-  deployUrl?: string;
-  techs: AvailableTechs[];
-  sections: ProjectContent[];
+  cover: {
+    alt: string;
+  };
+  thumbnail: {
+    desktop: string;
+    mobile: string;
+    color: string;
+    desktopRatio?: number;
+    mobileRatio?: number;
+    desktopPosition?: string;
+    mobilePosition?: string;
+  };
+  kind: string;
+  githubUrl: string;
+  deployUrl: string;
+  techs: Technology[];
+  context: string;
+  role: string;
+  stack: string;
 }
 
-// Catálogo do portfólio
+export type Project = ProjectBase &
+  (
+    | { category: "aplicacoes"; features: string[]; learning: string }
+    | { category: "sites"; objective: string; solution: string }
+  );
+
 export const projects: Project[] = [
-  // Agendamento Petshop
-  {
-    id: "agendamento-petshop",
-    title: "Agenda Petshop",
-    description:
-      "Aplicação web para agendamento de serviços em petshop, desenvolvida em JavaScript com controle de horários e organização automática dos atendimentos por período do dia.",
-    imageSrc: Images.AgendaPetThumb,
-    imageDetails: Images.AgendaPetDetails,
-    githubUrl:
-      "https://github.com/murilloressineti/full-stack-rocketseat/tree/main/javascript/desafios/agendamento-petshop",
-    deployUrl: "https://agendapet.netlify.app/",
-    techs: ["HTML", "CSS", "javaScript", "figma"],
-    sections: [
-      {
-        title: "Minha atuação",
-        items: [
-          "Desenvolvi a interface e a lógica de agendamento em JavaScript, permitindo cadastrar clientes, serviços, datas e horários.",
-          "Implementei a organização automática dos atendimentos entre manhã, tarde e noite para facilitar a visualização da agenda.",
-          "Construí a atualização dinâmica dos horários e agendamentos por meio da manipulação do DOM e das interações do usuário.",
-        ],
-      },
-      {
-        title: "Desafios técnicos",
-        items: [
-          "Controlar horários disponíveis e impedir seleções inválidas, conflitos de agenda e agendamentos em horários passados.",
-          "Sincronizar os dados dos agendamentos com a interface para refletir imediatamente inclusões e alterações realizadas pelo usuário.",
-          "Manipular datas e horários com Day.js, mantendo as regras de disponibilidade organizadas dentro da lógica da aplicação.",
-        ],
-      },
-      {
-        title: "Aprendizados e evolução",
-        items: [
-          "Aprofundei meus fundamentos de JavaScript ao desenvolver regras de negócio e interações sem abstrações de frameworks.",
-          "Evoluí na manipulação do DOM, eventos, módulos e organização da lógica em funções com responsabilidades específicas.",
-          "Fortaleci minha compreensão sobre estado e atualização de interfaces, criando uma base importante para minha evolução posterior com React.",
-        ],
-      },
-    ],
-  },
-  // Hair Day
-  {
-    id: "hair-day",
-    title: "Hair Day",
-    description:
-      "Aplicação web para gerenciamento de agendamentos, desenvolvida com React e TypeScript para organizar clientes e horários disponíveis ao longo do dia.",
-    imageSrc: Images.HairDayThumb,
-    imageDetails: Images.HairDayDetails,
-    githubUrl:
-      "https://github.com/murilloressineti/react-rocketseat/tree/main/hair-day",
-    deployUrl: "https://apphairday.vercel.app/",
-    techs: ["react", "tailwind", "typeScript", "figma"],
-    sections: [
-      {
-        title: "Minha atuação",
-        items: [
-          "Desenvolvi a interface em React e TypeScript, organizando o fluxo de cadastro e visualização dos agendamentos.",
-          "Estruturei a aplicação em componentes reutilizáveis, separando responsabilidades entre interface, dados e regras da aplicação.",
-          "Implementei o gerenciamento dos horários e atualizações da agenda a partir das interações realizadas pelo usuário.",
-        ],
-      },
-      {
-        title: "Desafios técnicos",
-        items: [
-          "Organizar o estado da agenda para manter a interface sincronizada após inclusões e alterações nos agendamentos.",
-          "Distribuir responsabilidades entre componentes e funções, evitando concentração excessiva da lógica em uma única parte da aplicação.",
-          "Trabalhar com datas e horários preservando consistência entre os dados disponíveis e sua representação na interface.",
-        ],
-      },
-      {
-        title: "Aprendizados e evolução",
-        items: [
-          "Reforcei fundamentos do React ao transformar regras de uma aplicação em componentes, estados e interações de interface.",
-          "Evoluí na organização de código TypeScript e na separação de responsabilidades dentro de uma aplicação React.",
-          "Aprofundei minha compreensão sobre atualização de estado e renderização da interface a partir das ações do usuário.",
-        ],
-      },
-    ],
-  },
-  // DSR Gráfica
-  {
-    id: "dsr-grafica",
-    title: "DSR Gráfica",
-    description:
-      "Site institucional desenvolvido para uma gráfica com mais de 40 anos de atuação, transformando um briefing e design profissional em uma experiência web responsiva, animada e publicada em domínio próprio.",
-    imageSrc: Images.DSRGraficaThumb,
-    imageDetails: Images.DSRGraficaDetails,
-    githubUrl: "https://github.com/murilloressineti/dsr-grafica-2.0",
-    deployUrl: "https://dsrgrafica.com.br/",
-    techs: ["react", "tailwind", "typeScript", "Framer Motion", "figma"],
-    sections: [
-      {
-        title: "Minha atuação",
-        items: [
-          "Transformei o layout desenvolvido em Figma em uma aplicação React responsiva, preservando identidade visual, hierarquia e experiência proposta no design.",
-          "Estruturei a interface em componentes reutilizáveis e variantes de estilo, utilizando TypeScript, Tailwind CSS e Class Variance Authority.",
-          "Implementei animações, interações e comportamento responsivo, além de configurar domínio próprio e publicação da aplicação em produção.",
-        ],
-      },
-      {
-        title: "Desafios técnicos",
-        items: [
-          "Reproduzir com fidelidade o design em diferentes resoluções, adaptando elementos e conteúdos sem comprometer a experiência visual.",
-          "Construir componentes flexíveis com diferentes variantes de estilo e comportamento, reduzindo duplicações ao longo da interface.",
-          "Equilibrar animações e interações visuais com responsividade e desempenho, especialmente durante transições e efeitos de scroll.",
-        ],
-      },
-      {
-        title: "Aprendizados e evolução",
-        items: [
-          "Aprimorei a transformação de interfaces do Figma em componentes React reutilizáveis e responsivos.",
-          "Evoluí na criação de animações com Framer Motion e na construção de componentes com múltiplas variantes.",
-          "Ganhei experiência na entrega de uma solução para um negócio real, desde o entendimento das necessidades até a publicação em produção.",
-        ],
-      },
-    ],
-  },
-  // Verduras Guimarães
-  {
-    id: "verduras-guimaraes",
-    title: "Verduras Guimarães",
-    description:
-      "Site institucional desenvolvido para uma empresa de produção e comercialização de verduras, com interface responsiva, animações, integração com WhatsApp e publicação em domínio próprio.",
-    imageSrc: Images.VerdurasGuimaraesThumb,
-    imageDetails: Images.VerdurasGuimaraesDetails,
-    githubUrl: "https://github.com/murilloressineti/verduras-guimaraes",
-    deployUrl: "https://verdurasguimaraes.com.br/",
-    techs: ["react", "tailwind", "typeScript", "Framer Motion", "figma"],
-    sections: [
-      {
-        title: "Minha atuação",
-        items: [
-          "Desenvolvi a interface institucional em React e TypeScript, transformando o design em uma experiência responsiva e alinhada à identidade visual da empresa.",
-          "Estruturei o projeto em componentes reutilizáveis, utilizando Tailwind CSS e Tailwind Variants para manter consistência visual e facilitar a manutenção.",
-          "Implementei animações, navegação entre seções e integração com WhatsApp, além de configurar SEO, domínio próprio e publicação no Cloudflare.",
-        ],
-      },
-      {
-        title: "Desafios técnicos",
-        items: [
-          "Adaptar o layout para diferentes resoluções, preservando a hierarquia visual, a legibilidade e a experiência de navegação em dispositivos móveis.",
-          "Equilibrar animações e elementos visuais com desempenho e acessibilidade, respeitando as preferências de movimento reduzido dos usuários.",
-          "Configurar a publicação em produção, integrando o domínio registrado no Registro.br ao Cloudflare e garantindo o funcionamento do site com HTTPS.",
-        ],
-      },
-      {
-        title: "Aprendizados e evolução",
-        items: [
-          "Aprimorei minha experiência na construção de interfaces institucionais com React, TypeScript e Tailwind CSS, aplicando componentização e reutilização de estilos.",
-          "Evoluí na implementação de animações, responsividade, acessibilidade e otimizações voltadas à experiência do usuário.",
-          "Ganhei experiência na entrega de um projeto comercial, desde a implementação do design e ajustes solicitados pelo cliente até a configuração da infraestrutura e publicação em produção.",
-        ],
-      },
-    ],
-  },
-  // Help Desk
   {
     id: "help-desk",
     title: "Help Desk",
     description:
-      "Sistema Full Stack de gerenciamento de chamados com autenticação, controle de acesso por perfis e integração entre React, API REST e banco de dados PostgreSQL.",
-    imageSrc: Images.HelpDeskThumb,
-    imageDetails: Images.HelpDeskDetails,
+      "Sistema de gerenciamento de chamados, com diferentes perfis de usuários e regras de atendimento.",
+    kind: "Sistema Full-stack",
+    category: "aplicacoes",
+    thumbnail: {
+      desktop: Images.HelpDeskDesktop,
+      mobile: Images.HelpDeskMobile,
+      color: "#25314b",
+      desktopRatio: 5464 / 3072,
+    },
+    cover: {
+      alt: "Painel de chamados com clientes, serviços e status",
+    },
     githubUrl:
       "https://github.com/murilloressineti/full-stack-rocketseat/tree/main/help-desk",
     deployUrl: "https://webhelpdesk.vercel.app/",
-    techs: [
-      "react",
-      "tailwind",
-      "typeScript",
-      "node.js",
-      "express",
-      "prisma",
-      "postgreSQL",
-      "zod",
-      "JWT",
-      "React Hook Form",
-      "figma",
+    techs: ["React", "TypeScript", "Node.js", "PostgreSQL"],
+    context:
+      "Sistema desenvolvido como projeto de conclusão da formação Full Stack da Rocketseat, simulando uma plataforma de suporte técnico. A aplicação centraliza o gerenciamento de chamados, serviços e usuários, organizando o fluxo de atendimento entre administradores, técnicos e clientes, com funcionalidades e permissões específicas para cada perfil.",
+    features: [
+      "Autenticação com JWT e controle de acesso por perfil",
+      "Gerenciamento de clientes, técnicos e serviços",
+      "Abertura, acompanhamento e atualização de chamados",
+      "Gerenciamento de status e serviços adicionais",
+      "Configuração da disponibilidade dos técnicos",
+      "Edição de perfil, avatar e alteração de senha",
     ],
-    sections: [
-      {
-        title: "Minha atuação",
-        items: [
-          "Desenvolvi a aplicação Full Stack integrando interface em React e TypeScript, API com Node.js e Express e banco de dados PostgreSQL.",
-          "Implementei autenticação com JWT e controle de acesso para Administrador, Técnico e Cliente, criando fluxos e permissões específicos para cada perfil.",
-          "Construí funcionalidades para gerenciamento de usuários, técnicos, serviços e chamados, incluindo status, serviços adicionais, avatar e alteração de senha.",
-        ],
-      },
-      {
-        title: "Desafios técnicos",
-        items: [
-          "Estruturar diferentes fluxos de navegação e regras de negócio de acordo com as permissões dos três perfis de usuário.",
-          "Modelar os relacionamentos entre usuários, técnicos, serviços e chamados utilizando Prisma ORM e PostgreSQL.",
-          "Integrar frontend, API e banco de dados mantendo autenticação, validações e tratamento consistente dos estados da aplicação.",
-        ],
-      },
-      {
-        title: "Aprendizados e evolução",
-        items: [
-          "Consolidei conhecimentos Full Stack ao conectar React, Node.js, Express, Prisma e PostgreSQL em uma aplicação completa.",
-          "Evoluí na organização de projetos maiores, aplicando componentização, separação de responsabilidades e reutilização de código.",
-          "Aprofundei minha compreensão de regras de negócio, autenticação, modelagem de dados e comunicação entre frontend e backend.",
-        ],
-      },
-    ],
+    role:
+      "Desenvolvi o Front-end e o Back-end da aplicação, integrando interfaces em React e TypeScript a uma API REST construída com Node.js e Express. Implementei os fluxos de autenticação, as permissões de acesso, as regras de negócio e a persistência dos dados com Prisma e PostgreSQL, organizando o código em componentes e módulos com responsabilidades específicas.",
+    stack:
+      "React, TypeScript, Vite, Tailwind CSS, React Hook Form, Node.js, Express, Prisma ORM, PostgreSQL, Zod e JWT.",
+    learning:
+      "Os principais desafios envolveram a modelagem dos relacionamentos entre as entidades, a implementação de permissões para diferentes perfis e a integração entre as camadas da aplicação. O projeto consolidou meus conhecimentos em desenvolvimento Full Stack, arquitetura de software, autenticação e organização de regras de negócio interdependentes.",
   },
-  // Refund
   {
     id: "refund",
     title: "Refund",
     description:
-      "Aplicação web para solicitação e gerenciamento de reembolsos, desenvolvida em React e TypeScript com autenticação, integração com API, envio de comprovantes, filtros e paginação.",
-    imageSrc: Images.RefundThumb,
-    imageDetails: Images.RefundDetails,
+      "Aplicação web para gerenciamento de solicitações de reembolso, integrada a uma API.",
+    kind: "Aplicação Front-end",
+    category: "aplicacoes",
+    thumbnail: {
+      desktop: Images.RefundDesktop,
+      mobile: Images.RefundMobile,
+      color: "#c9ded4",
+      mobileRatio: 2000 / 3000,
+    },
+    cover: {
+      alt: "Lista de solicitações de reembolso com busca e valores",
+    },
     githubUrl:
       "https://github.com/murilloressineti/react-rocketseat/tree/main/refund-system-web",
     deployUrl: "https://refundsystemweb.vercel.app/",
-    techs: [
-      "react",
-      "tailwind",
-      "typeScript",
-      "axios",
-      "React Hook Form",
-      "zod",
-      "figma",
+    techs: ["React", "TypeScript", "Tailwind CSS", "Axios"],
+    context:
+      "Aplicação web desenvolvida como projeto de formação para centralizar solicitações de reembolso. A plataforma permite registrar despesas, anexar comprovantes e consultar solicitações, organizando as informações em uma interface integrada a uma API REST.",
+    features: [
+      "Autenticação de usuários",
+      "Cadastro e consulta de solicitações de reembolso",
+      "Formulários com validação de dados",
+      "Upload de comprovantes de despesas",
+      "Busca, filtros e paginação de solicitações",
+      "Integração com API REST e feedback das operações",
     ],
-    sections: [
-      {
-        title: "Minha atuação",
-        items: [
-          "Desenvolvi o front-end da aplicação em React e TypeScript, estruturando páginas e componentes reutilizáveis a partir do design proposto.",
-          "Integrei a interface à API REST com Axios, implementando o envio, consulta e gerenciamento das solicitações de reembolso.",
-          "Construí o formulário com validações, upload de comprovantes, filtros e paginação para os diferentes fluxos da aplicação.",
-        ],
-      },
-      {
-        title: "Desafios técnicos",
-        items: [
-          "Integrar diferentes operações da API à interface, mantendo os dados das solicitações sincronizados ao longo da aplicação.",
-          "Tratar requisições assíncronas, estados de carregamento, erros e feedbacks durante as interações com a API.",
-          "Organizar o formulário, filtros e paginação de forma reutilizável, preservando tipagem e consistência entre os componentes.",
-        ],
-      },
-      {
-        title: "Aprendizados e evolução",
-        items: [
-          "Aprofundei minha experiência com React e TypeScript na construção de uma aplicação conectada a uma API REST.",
-          "Evoluí no consumo de APIs, tratamento de operações assíncronas e gerenciamento dos dados recebidos pelo front-end.",
-          "Consolidei práticas de componentização, tipagem e separação de responsabilidades na construção de aplicações React.",
-        ],
-      },
+    role:
+      "Desenvolvi o Front-end em React e TypeScript, estruturando páginas, componentes reutilizáveis e formulários a partir do design proposto. Integrei a interface à API disponibilizada pela Rocketseat, utilizando Axios para as requisições e React Hook Form e Zod para o gerenciamento e a validação dos formulários.",
+    stack:
+      "React, TypeScript, Vite, Tailwind CSS, Tailwind Variants, Axios, React Hook Form e Zod.",
+    learning:
+      "Os principais desafios estiveram na integração das operações da API, no tratamento de requisições assíncronas e na sincronização dos dados com a interface. Aprofundei meus conhecimentos em consumo de APIs, gerenciamento de estados de carregamento e erro, componentização e construção de interfaces consistentes e reutilizáveis.",
+  },
+  {
+    id: "verduras-guimaraes",
+    title: "Verduras Guimarães",
+    description:
+      "Site institucional desenvolvido para apresentar a empresa e sua atuação no setor de hortifrúti.",
+    kind: "Site institucional",
+    category: "sites",
+    thumbnail: {
+      desktop: Images.VerdurasGuimaraesDesktop,
+      mobile: Images.VerdurasGuimaraesMobile,
+      color: "#bfcfb0",
+    },
+    cover: {
+      alt: "Página inicial com a produção de verduras e contato por WhatsApp",
+    },
+    githubUrl: "https://github.com/murilloressineti/verduras-guimaraes",
+    deployUrl: "https://verdurasguimaraes.com.br/",
+    techs: ["React", "TypeScript", "Tailwind CSS"],
+    context:
+      "Projeto comercial desenvolvido para a Verduras Guimarães, empresa com mais de três décadas de atuação na produção e comercialização de verduras. O trabalho envolveu a construção de uma presença digital que representasse a identidade da empresa e comunicasse sua experiência no setor de hortifrúti.",
+    objective:
+      "Apresentar a história, a estrutura produtiva e os diferenciais da empresa por meio de um site profissional, fortalecendo sua presença digital e facilitando o contato de potenciais clientes e parceiros comerciais.",
+    solution:
+      "Desenvolvimento de um site institucional responsivo, com navegação entre seções, animações e acesso direto ao WhatsApp. A solução contempla uma estrutura visual alinhada à identidade da empresa, configurações de SEO e publicação em domínio próprio, priorizando clareza das informações e qualidade da experiência de navegação.",
+    role:
+      "Conduzi o projeto de desenvolvimento web desde o alinhamento das necessidades do cliente até a publicação, em colaboração com uma profissional de design. Fui responsável pela implementação da interface, componentização, responsividade, animações, ajustes solicitados pelo cliente e configuração do domínio e da hospedagem no Cloudflare.",
+    stack:
+      "React, TypeScript, Vite, Tailwind CSS, Tailwind Variants, Framer Motion, Figma e Cloudflare.",
+  },
+  {
+    id: "dsr-grafica",
+    title: "D.S.R. Gráfica",
+    description:
+      "Site profissional para apresentação de soluções e serviços gráficos.",
+    kind: "Site institucional",
+    category: "sites",
+    thumbnail: {
+      desktop: Images.DSRGraficaDesktop,
+      mobile: Images.DSRGraficaMobile,
+      color: "#c0dce9",
+    },
+    cover: {
+      alt: "Página da gráfica com materiais impressos e acesso ao orçamento",
+    },
+    githubUrl: "https://github.com/murilloressineti/dsr-grafica-2.0",
+    deployUrl: "https://dsrgrafica.com.br/",
+    techs: ["React", "TypeScript", "Tailwind CSS"],
+    context:
+      "Projeto desenvolvido para a D.S.R. Gráfica, empresa com mais de 40 anos de atuação no segmento gráfico. A proposta foi traduzir sua experiência de mercado e variedade de serviços em uma presença digital profissional, moderna e alinhada à sua identidade visual.",
+    objective:
+      "Apresentar as soluções gráficas da empresa de maneira clara e acessível, facilitar a consulta aos serviços disponíveis e aproximar potenciais clientes dos canais de atendimento e solicitação de orçamento.",
+    solution:
+      "Desenvolvimento de um site institucional responsivo, com apresentação organizada dos serviços, animações, elementos visuais personalizados e chamadas direcionadas ao contato comercial. A solução foi publicada em domínio próprio, preservando a identidade da marca e a experiência proposta no design.",
+    role:
+      "Fui responsável pela implementação do layout desenvolvido em Figma, em colaboração com uma profissional de design. Estruturei a interface em componentes reutilizáveis e variantes de estilo, implementei animações e interações responsivas e conduzi a configuração do domínio e a publicação do site em produção.",
+    stack:
+      "React, TypeScript, Vite, Tailwind CSS, Class Variance Authority, Framer Motion e Figma.",
+  },
+  {
+    id: "hair-day",
+    title: "Hair Day",
+    description: "Aplicação web para organização de agendamentos de serviços.",
+    kind: "Aplicação Front-end",
+    category: "aplicacoes",
+    thumbnail: {
+      desktop: Images.HairDayDesktop,
+      mobile: Images.HairDayMobile,
+      color: "#d8c493",
+      desktopRatio: 1.65,
+    },
+    cover: {
+      alt: "Formulário de agendamento e horários de atendimento do Hair Day",
+    },
+    githubUrl:
+      "https://github.com/murilloressineti/react-rocketseat/tree/main/hair-day",
+    deployUrl: "https://apphairday.vercel.app/",
+    techs: ["React", "TypeScript", "Tailwind CSS"],
+    context:
+      "Aplicação web desenvolvida como projeto de formação para organizar a rotina de agendamentos de um estabelecimento de serviços. A interface permite cadastrar clientes, selecionar horários disponíveis e visualizar os atendimentos de forma organizada ao longo do dia.",
+    features: [
+      "Cadastro de agendamentos",
+      "Seleção de datas e horários disponíveis",
+      "Consulta dos atendimentos por data",
+      "Organização da agenda por períodos do dia",
+      "Atualização dinâmica da interface",
     ],
+    role:
+      "Desenvolvi a aplicação em React e TypeScript, estruturando o fluxo de cadastro e visualização dos agendamentos. Organizei a interface em componentes reutilizáveis, separando responsabilidades entre formulários, gerenciamento de estado e regras de disponibilidade dos horários.",
+    stack: "React, TypeScript, Vite e Tailwind CSS.",
+    learning:
+      "O principal desafio foi manter os dados dos agendamentos sincronizados com a interface a partir das interações do usuário. O projeto reforçou meus conhecimentos em gerenciamento de estado, componentização, manipulação de datas e horários e separação de responsabilidades em aplicações React.",
+  },
+  {
+    id: "agenda-petshop",
+    title: "Agenda Petshop",
+    description:
+      "Aplicação para gerenciamento de agendamentos de serviços para pets.",
+    kind: "Aplicação Front-end",
+    category: "aplicacoes",
+    thumbnail: {
+      desktop: Images.AgendaPetDesktop,
+      mobile: Images.AgendaPetMobile,
+      color: "#cfc7e4",
+      desktopRatio: 1.65,
+      mobileRatio: 938 / 1493,
+      desktopPosition: "center",
+    },
+    cover: {
+      alt: "Agenda de serviços para pets organizada por período do dia",
+    },
+    githubUrl:
+      "https://github.com/murilloressineti/full-stack-rocketseat/tree/main/javascript/desafios/agendamento-petshop",
+    deployUrl: "https://agendapet.netlify.app/",
+    techs: ["HTML", "CSS", "JavaScript"],
+    context:
+      "Aplicação web desenvolvida como projeto de formação para organizar agendamentos de serviços em petshops. A proposta foi construir uma interface interativa para cadastrar atendimentos, controlar horários disponíveis e distribuir os agendamentos entre os diferentes períodos do dia, utilizando JavaScript sem frameworks.",
+    features: [
+      "Cadastro de clientes, pets e serviços",
+      "Seleção de datas e horários de atendimento",
+      "Controle de disponibilidade e conflitos de horários",
+      "Validação de horários passados",
+      "Organização automática dos atendimentos por período",
+      "Atualização dinâmica dos agendamentos na interface",
+    ],
+    role:
+      "Desenvolvi a interface e a lógica de agendamento utilizando HTML, CSS e JavaScript. Implementei as regras de disponibilidade, a manipulação de datas e horários com Day.js e a atualização dinâmica dos atendimentos por meio da manipulação do DOM, organizando o código em módulos e funções com responsabilidades específicas.",
+    stack: "HTML, CSS, JavaScript e Day.js.",
+    learning:
+      "Os principais desafios envolveram o controle de horários disponíveis e a sincronização dos agendamentos com a interface sem abstrações de frameworks. O projeto fortaleceu meus fundamentos de JavaScript, manipulação do DOM, eventos e modularização, construindo uma base importante para minha evolução posterior com React.",
   },
 ];

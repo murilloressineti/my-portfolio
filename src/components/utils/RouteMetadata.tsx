@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { matchPath, useLocation } from "react-router-dom";
 
 import { projects } from "@/constants/projects";
+import { siteOrigin } from "@/constants/site";
 
 interface PageMetadata {
   title: string;
@@ -25,6 +26,10 @@ const pages: Record<string, PageMetadata> = {
     title: "Projetos | Murillo Ressineti",
     description:
       "Explore os projetos de Murillo Ressineti, incluindo aplicações web, projetos Full Stack e soluções desenvolvidas para clientes reais.",
+  },
+  "/servicos": {
+    title: "Criação de sites institucionais e landing pages — Murillo Ressineti",
+    description: "Sites personalizados para empresas e profissionais. Conheça os projetos, o processo de desenvolvimento e as opções de contratação.",
   },
   "/contato": {
     title: "Contato | Murillo Ressineti",
@@ -51,6 +56,19 @@ function updateMeta(
   meta.content = content;
 }
 
+function updateCanonical(url: string | undefined) {
+  const existing = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (!url) {
+    existing?.remove();
+    return;
+  }
+
+  const canonical = existing ?? document.createElement("link");
+  canonical.rel = "canonical";
+  canonical.href = url;
+  if (!existing) document.head.append(canonical);
+}
+
 // A atualização depende de JavaScript: robôs que não o executam recebem os metadados gerais do HTML.
 export default function RouteMetadata() {
   const { pathname } = useLocation();
@@ -62,7 +80,9 @@ export default function RouteMetadata() {
     );
     const details = matchPath("/projetos/:id", pathname);
     const project =
-      details && projects.find(({ id }) => id === details.params.id);
+      details && projects.find(({ id }) => id === (
+        details.params.id === "agendamento-petshop" ? "agenda-petshop" : details.params.id
+      ));
     let metadata: PageMetadata;
     if (project) {
       metadata = {
@@ -77,6 +97,17 @@ export default function RouteMetadata() {
         description:
           "A página procurada não foi encontrada. Explore os projetos ou entre em contato com Murillo Ressineti.",
       };
+    }
+
+    const canonicalPath = project ? `/projetos/${project.id}` : route;
+    const canonical = canonicalPath ? new URL(canonicalPath, siteOrigin).href : undefined;
+    updateCanonical(canonical);
+    if (canonical) {
+      document.head.querySelector('meta[name="robots"]')?.remove();
+      updateMeta("property", "og:url", canonical);
+    } else {
+      updateMeta("name", "robots", "noindex, follow");
+      document.head.querySelector('meta[property="og:url"]')?.remove();
     }
 
     // Aplicação ao documento
