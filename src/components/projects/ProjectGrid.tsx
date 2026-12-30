@@ -4,12 +4,10 @@ import { layoutTransition } from "@/config/animations";
 import type { Project } from "@/constants/projects";
 
 import ProjectCard from "./ProjectCard";
-import type { CoverComposition } from "./ProjectCover";
 
 interface ProjectGridProps {
   projects: Project[];
   showTechnologies?: boolean;
-  coverComposition?: CoverComposition;
   animateFilter?: boolean;
   heading?: "h2" | "h3";
   category?: Project["category"];
@@ -20,12 +18,11 @@ export default function ProjectGrid({
   heading,
   category,
   animateFilter,
-  coverComposition,
   showTechnologies,
 }: ProjectGridProps) {
   const reduced = useReducedMotion();
   const cards = projects.map(project => (
-    <ProjectCard key={project.id} project={project} heading={heading} category={category} coverComposition={coverComposition} showTechnologies={showTechnologies} />
+    <ProjectCard key={project.id} project={project} heading={heading} category={category} showTechnologies={showTechnologies} />
   ));
 
   return (

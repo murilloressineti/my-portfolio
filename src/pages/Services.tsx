@@ -1,15 +1,13 @@
 import { Link, useLocation } from "react-router-dom";
-import {
-  ArrowDownIcon,
-  ArrowUpRightIcon,
-  ChatCircleDotsIcon,
-  CheckIcon,
-  ClockIcon,
-  DeviceMobileIcon,
-  FingerprintIcon,
-  LayoutIcon,
-  ListChecksIcon,
-} from "@phosphor-icons/react";
+import { ArrowDownIcon } from "@phosphor-icons/react/dist/csr/ArrowDown";
+import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/csr/ArrowUpRight";
+import { ChatCircleDotsIcon } from "@phosphor-icons/react/dist/csr/ChatCircleDots";
+import { CheckIcon } from "@phosphor-icons/react/dist/csr/Check";
+import { ClockIcon } from "@phosphor-icons/react/dist/csr/Clock";
+import { DeviceMobileIcon } from "@phosphor-icons/react/dist/csr/DeviceMobile";
+import { FingerprintIcon } from "@phosphor-icons/react/dist/csr/Fingerprint";
+import { LayoutIcon } from "@phosphor-icons/react/dist/csr/Layout";
+import { ListChecksIcon } from "@phosphor-icons/react/dist/csr/ListChecks";
 
 import { projects } from "@/constants/projects";
 import {
@@ -80,7 +78,7 @@ function ServicesHero() {
             </Button>
           </div>
         </div>
-        <ProjectCollage coverComposition="expanded" />
+        <ProjectCollage className="editorial-desktop:scale-[1.17]" />
       </Container>
     </Section>
   );
@@ -397,7 +395,6 @@ export default function Services() {
           <ProjectGrid
             projects={commercialProjects}
             showTechnologies={false}
-            coverComposition="expanded"
           />
         </Container>
       </Section>

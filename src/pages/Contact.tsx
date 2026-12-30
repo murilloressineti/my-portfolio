@@ -1,11 +1,9 @@
-import {
-  ArrowUpRightIcon,
-  ClockIcon,
-  EnvelopeSimpleIcon,
-  GlobeIcon,
-  LinkedinLogoIcon,
-  WhatsappLogoIcon,
-} from "@phosphor-icons/react";
+import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/csr/ArrowUpRight";
+import { ClockIcon } from "@phosphor-icons/react/dist/csr/Clock";
+import { EnvelopeSimpleIcon } from "@phosphor-icons/react/dist/csr/EnvelopeSimple";
+import { GlobeIcon } from "@phosphor-icons/react/dist/csr/Globe";
+import { LinkedinLogoIcon } from "@phosphor-icons/react/dist/csr/LinkedinLogo";
+import { WhatsappLogoIcon } from "@phosphor-icons/react/dist/csr/WhatsappLogo";
 
 import { contacts } from "@/constants/site";
 

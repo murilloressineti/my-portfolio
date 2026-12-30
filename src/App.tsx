@@ -1,6 +1,5 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { Toaster } from "sonner";
 
 import Header from "./components/layout/Header";
 import Footer from "./components/layout/Footer";
@@ -26,8 +25,6 @@ export default function App() {
       <span id="new-tab-description" hidden>Abre em nova aba</span>
       {/* Efeitos de navegação */}
       <RouteMetadata />
-      {/* Notificações */}
-      <Toaster position="bottom-center" richColors />
       {/* Layout e rotas */}
       <a className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-white focus:p-3" href="#conteudo">Ir para o conteúdo</a>
       <Header />

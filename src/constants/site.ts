@@ -1,3 +1,5 @@
+export const siteOrigin = "https://murilloressineti.com.br";
+
 export const navigation = [
   { to: "/", label: "Início" },
   { to: "/sobre", label: "Sobre" },

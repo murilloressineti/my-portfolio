@@ -1,1 +1,1 @@
-export { default as Profile } from "./profile.webp";
+export { default as Profile } from "../responsive/background/profile-960.webp";

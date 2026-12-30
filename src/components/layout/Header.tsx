@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
-import { ArrowUpRightIcon, ListIcon } from "@phosphor-icons/react";
+import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/csr/ArrowUpRight";
+import { ListIcon } from "@phosphor-icons/react/dist/csr/List";
 import { Link, NavLink, useLocation } from "react-router-dom";
 
 import { navigation } from "@/constants/site";

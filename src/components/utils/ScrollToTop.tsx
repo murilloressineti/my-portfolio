@@ -22,6 +22,7 @@ export default function ScrollToTop() {
     const sameDocument = !changedPage && previousPage.current.search === search;
     previousPage.current = { pathname, search };
 
+    let frame: number | undefined;
     const target = hash && document.getElementById(hash.slice(1));
     if (target && target.hasAttribute("data-scroll-anchor")) {
       const smooth = sameDocument && navigation !== "POP" &&
@@ -30,14 +31,23 @@ export default function ScrollToTop() {
       target.focus({ preventScroll: true });
       target.scrollIntoView({ behavior: smooth ? "smooth" : "instant" });
     } else if (!hash) {
-      if (navigation === "POP" && saved.has(key)) {
-        window.scrollTo(0, saved.get(key) ?? 0);
-      } else if (changedPage) {
-        window.scrollTo(0, 0);
+      if (changedPage) document.getElementById("conteudo")?.focus({ preventScroll: true });
+      const top = navigation === "POP" && saved.has(key)
+        ? saved.get(key)
+        : changedPage ? 0 : undefined;
+      if (top !== undefined) {
+        window.scrollTo({ top, behavior: "instant" });
+        if (changedPage) {
+          // A rolagem suave da rota anterior pode terminar no próximo frame.
+          frame = requestAnimationFrame(() => {
+            if (window.scrollY !== top) window.scrollTo({ top, behavior: "instant" });
+          });
+        }
       }
     }
 
     return () => {
+      if (frame !== undefined) cancelAnimationFrame(frame);
       saved.set(key, window.scrollY);
     };
   }, [pathname, search, key, hash, navigation]);

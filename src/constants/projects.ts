@@ -16,9 +16,7 @@ interface ProjectBase {
   id: string;
   title: string;
   description: string;
-  imageSrc: string;
   cover: {
-    mobile: string;
     alt: string;
   };
   thumbnail: {
@@ -53,7 +51,6 @@ export const projects: Project[] = [
       "Sistema de gerenciamento de chamados, com diferentes perfis de usuários e regras de atendimento.",
     kind: "Sistema Full-stack",
     category: "aplicacoes",
-    imageSrc: Images.HelpDesk,
     thumbnail: {
       desktop: Images.HelpDeskDesktop,
       mobile: Images.HelpDeskMobile,
@@ -61,7 +58,6 @@ export const projects: Project[] = [
       desktopRatio: 5464 / 3072,
     },
     cover: {
-      mobile: Images.HelpDeskDetailMobile,
       alt: "Painel de chamados com clientes, serviços e status",
     },
     githubUrl:
@@ -92,7 +88,6 @@ export const projects: Project[] = [
       "Aplicação web para gerenciamento de solicitações de reembolso, integrada a uma API.",
     kind: "Aplicação Front-end",
     category: "aplicacoes",
-    imageSrc: Images.Refund,
     thumbnail: {
       desktop: Images.RefundDesktop,
       mobile: Images.RefundMobile,
@@ -100,7 +95,6 @@ export const projects: Project[] = [
       mobileRatio: 2000 / 3000,
     },
     cover: {
-      mobile: Images.RefundDetailMobile,
       alt: "Lista de solicitações de reembolso com busca e valores",
     },
     githubUrl:
@@ -131,14 +125,12 @@ export const projects: Project[] = [
       "Site institucional desenvolvido para apresentar a empresa e sua atuação no setor de hortifrúti.",
     kind: "Site institucional",
     category: "sites",
-    imageSrc: Images.VerdurasGuimaraes,
     thumbnail: {
       desktop: Images.VerdurasGuimaraesDesktop,
       mobile: Images.VerdurasGuimaraesMobile,
       color: "#bfcfb0",
     },
     cover: {
-      mobile: Images.VerdurasGuimaraesDetailMobile,
       alt: "Página inicial com a produção de verduras e contato por WhatsApp",
     },
     githubUrl: "https://github.com/murilloressineti/verduras-guimaraes",
@@ -162,14 +154,12 @@ export const projects: Project[] = [
       "Site profissional para apresentação de soluções e serviços gráficos.",
     kind: "Site institucional",
     category: "sites",
-    imageSrc: Images.DSRGrafica,
     thumbnail: {
       desktop: Images.DSRGraficaDesktop,
       mobile: Images.DSRGraficaMobile,
       color: "#c0dce9",
     },
     cover: {
-      mobile: Images.DSRGraficaDetailMobile,
       alt: "Página da gráfica com materiais impressos e acesso ao orçamento",
     },
     githubUrl: "https://github.com/murilloressineti/dsr-grafica-2.0",
@@ -192,7 +182,6 @@ export const projects: Project[] = [
     description: "Aplicação web para organização de agendamentos de serviços.",
     kind: "Aplicação Front-end",
     category: "aplicacoes",
-    imageSrc: Images.HairDay,
     thumbnail: {
       desktop: Images.HairDayDesktop,
       mobile: Images.HairDayMobile,
@@ -200,7 +189,6 @@ export const projects: Project[] = [
       desktopRatio: 1.65,
     },
     cover: {
-      mobile: Images.HairDayDetailMobile,
       alt: "Formulário de agendamento e horários de atendimento do Hair Day",
     },
     githubUrl:
@@ -229,7 +217,6 @@ export const projects: Project[] = [
       "Aplicação para gerenciamento de agendamentos de serviços para pets.",
     kind: "Aplicação Front-end",
     category: "aplicacoes",
-    imageSrc: Images.AgendaPet,
     thumbnail: {
       desktop: Images.AgendaPetDesktop,
       mobile: Images.AgendaPetMobile,
@@ -239,7 +226,6 @@ export const projects: Project[] = [
       desktopPosition: "center",
     },
     cover: {
-      mobile: Images.AgendaPetDetailMobile,
       alt: "Agenda de serviços para pets organizada por período do dia",
     },
     githubUrl:

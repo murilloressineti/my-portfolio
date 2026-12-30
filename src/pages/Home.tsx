@@ -1,4 +1,4 @@
-import { ArrowUpRightIcon } from "@phosphor-icons/react";
+import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/csr/ArrowUpRight";
 import { Link } from "react-router-dom";
 
 import { projects } from "@/constants/projects";
@@ -69,7 +69,7 @@ export default function Home() {
           />
           <div className="grid gap-8.75 editorial-mobile:grid-cols-2 editorial-mobile:gap-x-8.5 editorial-mobile:gap-y-13">
             {projects.slice(0, 4).map((project) => (
-              <ProjectCard coverComposition="expanded" key={project.id} project={project} />
+              <ProjectCard key={project.id} project={project} />
             ))}
           </div>
         </Container>
@@ -126,7 +126,7 @@ export default function Home() {
               Conheça meus serviços
             </Button>
           </div>
-          <ProjectCollage coverComposition="expanded" />
+          <ProjectCollage />
         </Container>
       </Section>
       <SectionCTA

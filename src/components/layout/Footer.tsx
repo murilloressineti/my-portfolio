@@ -1,11 +1,9 @@
 import type { MouseEvent } from "react";
 
-import {
-  EnvelopeSimpleIcon,
-  GithubLogoIcon,
-  LinkedinLogoIcon,
-  WhatsappLogoIcon,
-} from "@phosphor-icons/react";
+import { EnvelopeSimpleIcon } from "@phosphor-icons/react/dist/csr/EnvelopeSimple";
+import { GithubLogoIcon } from "@phosphor-icons/react/dist/csr/GithubLogo";
+import { LinkedinLogoIcon } from "@phosphor-icons/react/dist/csr/LinkedinLogo";
+import { WhatsappLogoIcon } from "@phosphor-icons/react/dist/csr/WhatsappLogo";
 import { Link, useLocation } from "react-router-dom";
 
 import { contacts, navigation } from "@/constants/site";

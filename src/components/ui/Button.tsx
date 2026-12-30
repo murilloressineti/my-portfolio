@@ -1,6 +1,6 @@
 import type { ComponentPropsWithRef, ReactNode } from "react";
 
-import { SpinnerIcon } from "@phosphor-icons/react";
+import { SpinnerIcon } from "@phosphor-icons/react/dist/csr/Spinner";
 import { Link, type LinkProps } from "react-router-dom";
 import { tv, type VariantProps } from "tailwind-variants";
 

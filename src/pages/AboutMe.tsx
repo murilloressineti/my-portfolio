@@ -1,4 +1,6 @@
-import { AtomIcon, CodeIcon, GraduationCapIcon } from "@phosphor-icons/react";
+import { AtomIcon } from "@phosphor-icons/react/dist/csr/Atom";
+import { CodeIcon } from "@phosphor-icons/react/dist/csr/Code";
+import { GraduationCapIcon } from "@phosphor-icons/react/dist/csr/GraduationCap";
 
 import { contacts } from "@/constants/site";
 

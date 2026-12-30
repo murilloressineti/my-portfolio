@@ -1,4 +1,5 @@
-import { ArrowLeftIcon, ArrowUpRightIcon } from "@phosphor-icons/react";
+import { ArrowLeftIcon } from "@phosphor-icons/react/dist/csr/ArrowLeft";
+import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/csr/ArrowUpRight";
 import { Link, Navigate, useLocation, useParams } from "react-router-dom";
 
 import { projects, type Project } from "@/constants/projects";
@@ -73,7 +74,7 @@ function ProjectIntro({ project }: { project: Project }) {
               )}
             </div>
           </div>
-          <ProjectCover project={project} composition="expanded" eager />
+          <ProjectCover project={project} eager />
         </div>
       </Container>
     </Section>
@@ -126,7 +127,7 @@ export default function ProjectDetails() {
               className="mb-7 max-editorial-mobile:gap-4.5 editorial-mobile:mb-11"
               action={<TextLink to="/projetos">Ver todos os projetos</TextLink>}
             />
-            <ProjectGrid projects={related} coverComposition="expanded" />
+            <ProjectGrid projects={related} />
           </Container>
         </Section>
       )}

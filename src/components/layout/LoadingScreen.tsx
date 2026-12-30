@@ -2,8 +2,10 @@ import { useEffect, useState } from "react";
 
 import {
   AnimatePresence,
+  LazyMotion,
   cubicBezier,
-  motion,
+  domAnimation,
+  m,
   useReducedMotion,
   type TargetAndTransition,
   type Variants,
@@ -90,53 +92,55 @@ export default function LoadingScreen() {
   }, [showIntro]);
 
   return (
-    <AnimatePresence>
-      {showIntro && (
-        <motion.div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-100 flex items-center justify-center overflow-hidden bg-gray-900 [body:has(:focus-visible)_&]:hidden"
-          variants={maskVariants}
-          initial="initial"
-          exit={
-            reduceMotion ? { opacity: 0, transition: { duration: 0 } } : "exit"
-          }
-          style={{ maskRepeat: "no-repeat", WebkitMaskRepeat: "no-repeat" }}
-        >
-          <div className="flex items-center gap-4 md:gap-5">
-            <motion.div
-              variants={brandVariants}
-              initial="hidden"
-              animate="visible"
-              exit="exit"
-              custom={0}
-              className="shrink-0"
-            >
-              <img
-                src={logoMark}
-                alt=""
-                width={78}
-                height={87}
-                className="h-8 w-auto md:h-11"
-              />
-            </motion.div>
-            <motion.div
-              variants={brandVariants}
-              initial="hidden"
-              animate="visible"
-              exit="exit"
-              custom={0.6}
-            >
-              <img
-                src={logoText}
-                alt=""
-                width={515}
-                height={31}
-                className="h-4 w-auto md:h-6"
-              />
-            </motion.div>
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <LazyMotion features={domAnimation} strict>
+      <AnimatePresence>
+        {showIntro && (
+          <m.div
+            aria-hidden="true"
+            className="pointer-events-none fixed inset-0 z-100 flex items-center justify-center overflow-hidden bg-gray-900 [body:has(:focus-visible)_&]:hidden"
+            variants={maskVariants}
+            initial="initial"
+            exit={
+              reduceMotion ? { opacity: 0, transition: { duration: 0 } } : "exit"
+            }
+            style={{ maskRepeat: "no-repeat", WebkitMaskRepeat: "no-repeat" }}
+          >
+            <div className="flex items-center gap-4 md:gap-5">
+              <m.div
+                variants={brandVariants}
+                initial="hidden"
+                animate="visible"
+                exit="exit"
+                custom={0}
+                className="shrink-0"
+              >
+                <img
+                  src={logoMark}
+                  alt=""
+                  width={78}
+                  height={87}
+                  className="h-8 w-auto md:h-11"
+                />
+              </m.div>
+              <m.div
+                variants={brandVariants}
+                initial="hidden"
+                animate="visible"
+                exit="exit"
+                custom={0.6}
+              >
+                <img
+                  src={logoText}
+                  alt=""
+                  width={515}
+                  height={31}
+                  className="h-4 w-auto md:h-6"
+                />
+              </m.div>
+            </div>
+          </m.div>
+        )}
+      </AnimatePresence>
+    </LazyMotion>
   );
 }

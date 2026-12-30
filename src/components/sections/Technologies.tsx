@@ -1,11 +1,9 @@
-import {
-  DatabaseIcon,
-  HardDrivesIcon,
-  MonitorIcon,
-  PaletteIcon,
-  SparkleIcon,
-  WrenchIcon,
-} from "@phosphor-icons/react";
+import { DatabaseIcon } from "@phosphor-icons/react/dist/csr/Database";
+import { HardDrivesIcon } from "@phosphor-icons/react/dist/csr/HardDrives";
+import { MonitorIcon } from "@phosphor-icons/react/dist/csr/Monitor";
+import { PaletteIcon } from "@phosphor-icons/react/dist/csr/Palette";
+import { SparkleIcon } from "@phosphor-icons/react/dist/csr/Sparkle";
+import { WrenchIcon } from "@phosphor-icons/react/dist/csr/Wrench";
 
 import { contacts } from "@/constants/site";
 

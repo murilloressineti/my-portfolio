@@ -24,6 +24,7 @@ export default function Portrait({ variant = "home" }: PortraitProps) {
           src={Profile}
           {...imageMetadata[Profile]}
           loading={variant === "about" ? "eager" : "lazy"}
+          fetchPriority={variant === "about" ? "high" : undefined}
           decoding="async"
           sizes={sizes}
           className={
